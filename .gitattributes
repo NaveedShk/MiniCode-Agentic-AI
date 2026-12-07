@@ -1,0 +1,8 @@
+# Normalise text files; never touch binaries
+* text=auto
+*.pdf binary
+*.png binary
+*.jpg binary
+*.ico binary
+# Windows launcher must keep CRLF line endings
+*.bat text eol=crlf

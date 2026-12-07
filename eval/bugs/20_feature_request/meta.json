@@ -1,0 +1,6 @@
+{
+  "id": "20_feature_request",
+  "category": "generation",
+  "task": "Add a function count_vowels(s) to strutils.py that returns the number of vowels (a, e, i, o, u, case-insensitive).",
+  "test_command": "python -m unittest discover -q"
+}

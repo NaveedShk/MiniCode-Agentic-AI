@@ -1,0 +1,6 @@
+{
+  "id": "04_wrong_comparison",
+  "category": "condition",
+  "task": "Students with exactly 50 marks are failing but should pass. Fix it.",
+  "test_command": "python -m unittest discover -q"
+}

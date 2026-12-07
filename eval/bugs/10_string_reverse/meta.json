@@ -1,0 +1,6 @@
+{
+  "id": "10_string_reverse",
+  "category": "logic",
+  "task": "is_palindrome returns True for everything. Fix it.",
+  "test_command": "python -m unittest discover -q"
+}

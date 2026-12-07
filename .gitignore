@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Secrets (API keys belong in environment variables, never in the repo)
+.env
+
+# MiniCode caches & scratch copies (recreated automatically)
+.minicode/
+demo_project/
+*.tmp

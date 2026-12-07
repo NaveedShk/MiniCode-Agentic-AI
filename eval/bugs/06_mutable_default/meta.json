@@ -1,0 +1,6 @@
+{
+  "id": "06_mutable_default",
+  "category": "logic",
+  "task": "Calling add_task twice leaks tasks between calls. Fix it.",
+  "test_command": "python -m unittest discover -q"
+}

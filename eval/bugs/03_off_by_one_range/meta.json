@@ -1,0 +1,6 @@
+{
+  "id": "03_off_by_one_range",
+  "category": "logic",
+  "task": "sum_to gives wrong results. Fix it so the tests pass.",
+  "test_command": "python -m unittest discover -q"
+}

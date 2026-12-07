@@ -1,0 +1,6 @@
+{
+  "id": "19_infinite_loop_guard",
+  "category": "logic",
+  "task": "collatz_steps hangs for n=0 and should raise ValueError for n < 1. Fix it.",
+  "test_command": "python -m unittest discover -q"
+}

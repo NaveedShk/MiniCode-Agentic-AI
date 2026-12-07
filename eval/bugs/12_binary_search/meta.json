@@ -1,0 +1,6 @@
+{
+  "id": "12_binary_search",
+  "category": "logic",
+  "task": "binary_search fails to find some elements. Fix it.",
+  "test_command": "python -m unittest discover -q"
+}

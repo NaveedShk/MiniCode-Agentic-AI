@@ -1,0 +1,292 @@
+{
+  "sample_project": {
+    "symbols": 25,
+    "queries": 12,
+    "modes": {
+      "bm25": {
+        "top1": 0.333,
+        "top3": 0.5,
+        "mrr": 0.444,
+        "misses": [
+          {
+            "query": "check whether a user's credentials are correct",
+            "want": "login",
+            "got": [
+              "UserStore",
+              "UserStore.add_user",
+              "UserStore.__init__"
+            ]
+          },
+          {
+            "query": "register a new account",
+            "want": "UserStore.add_user",
+            "got": [
+              "hash_password",
+              "UserStore",
+              "UserStore.__init__"
+            ]
+          },
+          {
+            "query": "price of everything in the basket before any discount",
+            "want": "Cart.subtotal",
+            "got": [
+              "Cart.total",
+              "Item",
+              "Cart.subtotal"
+            ]
+          },
+          {
+            "query": "apply a percentage reduction to the final amount",
+            "want": "Cart.total",
+            "got": [
+              "calculate_tax",
+              "hash_password",
+              "UserStore"
+            ]
+          },
+          {
+            "query": "take a product out of the basket",
+            "want": "Cart.remove",
+            "got": [
+              "hash_password",
+              "UserStore",
+              "UserStore.__init__"
+            ]
+          },
+          {
+            "query": "turn a basket into an order and compute what the customer pays",
+            "want": "place_order",
+            "got": [
+              "TestShop.test_order",
+              "place_order",
+              "TestShop"
+            ]
+          },
+          {
+            "query": "check that an e-mail address looks valid",
+            "want": "validate_email",
+            "got": [
+              "TestAuth.test_valid_login",
+              "login",
+              "TestAuth"
+            ]
+          },
+          {
+            "query": "turn a title into a URL-friendly string",
+            "want": "slugify",
+            "got": [
+              "hash_password",
+              "UserStore",
+              "UserStore.__init__"
+            ]
+          }
+        ]
+      },
+      "embedding": {
+        "top1": 0.833,
+        "top3": 1.0,
+        "mrr": 0.917,
+        "misses": [
+          {
+            "query": "where are passwords hashed",
+            "want": "hash_password",
+            "got": [
+              "UserStore.get_hash",
+              "hash_password",
+              "login"
+            ]
+          },
+          {
+            "query": "register a new account",
+            "want": "UserStore.add_user",
+            "got": [
+              "TestAuth.setUp",
+              "UserStore.add_user",
+              "UserStore.__init__"
+            ]
+          }
+        ]
+      },
+      "hybrid": {
+        "top1": 0.833,
+        "top3": 1.0,
+        "mrr": 0.917,
+        "misses": [
+          {
+            "query": "register a new account",
+            "want": "UserStore.add_user",
+            "got": [
+              "TestAuth.setUp",
+              "UserStore.add_user",
+              "UserStore.__init__"
+            ]
+          },
+          {
+            "query": "apply a percentage reduction to the final amount",
+            "want": "Cart.total",
+            "got": [
+              "calculate_tax",
+              "Cart.total",
+              "place_order"
+            ]
+          }
+        ]
+      }
+    },
+    "status": "hybrid (gemini-embedding-2 + bm25)"
+  },
+  "minicode_source": {
+    "symbols": 120,
+    "queries": 16,
+    "modes": {
+      "bm25": {
+        "top1": 0.5,
+        "top3": 0.812,
+        "mrr": 0.668,
+        "misses": [
+          {
+            "query": "switch to another model when the quota runs out",
+            "want": "FallbackProvider.chat",
+            "got": [
+              "FallbackProvider",
+              "QuotaError",
+              "_post"
+            ]
+          },
+          {
+            "query": "convert the conversation into Claude's message format",
+            "want": "AnthropicProvider.chat",
+            "got": [
+              "OpenAICompatProvider._convert",
+              "OpenAICompatProvider",
+              "SemanticSearch.format"
+            ]
+          },
+          {
+            "query": "revert the most recent file modification",
+            "want": "Workspace.undo",
+            "got": [
+              "build_tools.edit_file",
+              "build_chunks",
+              "iter_py_files"
+            ]
+          },
+          {
+            "query": "shorten very long tool output",
+            "want": "truncate",
+            "got": [
+              "AgentLoop.compact",
+              "Stats.add_usage",
+              "truncate"
+            ]
+          },
+          {
+            "query": "run the tests and let the debugger fix failures",
+            "want": "Orchestrator.verify_loop",
+            "got": [
+              "Orchestrator.__init__",
+              "Orchestrator.verify_loop",
+              "Orchestrator"
+            ]
+          },
+          {
+            "query": "ask the user in the terminal whether to apply a diff",
+            "want": "CLIApprover.approve_edit",
+            "got": [
+              "build_tools._apply",
+              "CLIApprover.approve_edit",
+              "Approver"
+            ]
+          },
+          {
+            "query": "figure out which command runs the project's tests",
+            "want": "Team.detect_test_command",
+            "got": [
+              "Orchestrator.verify_loop",
+              "Team.detect_test_command",
+              "build_tools.run_command"
+            ]
+          },
+          {
+            "query": "colour the added and removed lines of a diff",
+            "want": "print_diff",
+            "got": [
+              "build_tools.read_file",
+              "print_diff",
+              "CodeIndex.source"
+            ]
+          }
+        ]
+      },
+      "embedding": {
+        "top1": 0.812,
+        "top3": 0.938,
+        "mrr": 0.882,
+        "misses": [
+          {
+            "query": "convert the conversation into Claude's message format",
+            "want": "AnthropicProvider.chat",
+            "got": [
+              "OpenAICompatProvider._convert",
+              "AnthropicProvider",
+              "MockProvider.chat"
+            ]
+          },
+          {
+            "query": "shorten very long tool output",
+            "want": "truncate",
+            "got": [
+              "AgentLoop.compact",
+              "truncate",
+              "_short_args"
+            ]
+          },
+          {
+            "query": "parse python source with tree-sitter",
+            "want": "_symbols_ts",
+            "got": [
+              "_symbols_ts.visit",
+              "_symbols_ts",
+              "_symbols_ast"
+            ]
+          }
+        ]
+      },
+      "hybrid": {
+        "top1": 0.812,
+        "top3": 0.938,
+        "mrr": 0.872,
+        "misses": [
+          {
+            "query": "switch to another model when the quota runs out",
+            "want": "FallbackProvider.chat",
+            "got": [
+              "FallbackProvider",
+              "QuotaError",
+              "FallbackProvider.chat"
+            ]
+          },
+          {
+            "query": "convert the conversation into Claude's message format",
+            "want": "AnthropicProvider.chat",
+            "got": [
+              "OpenAICompatProvider._convert",
+              "OpenAICompatProvider",
+              "MockProvider.chat"
+            ]
+          },
+          {
+            "query": "shorten very long tool output",
+            "want": "truncate",
+            "got": [
+              "AgentLoop.compact",
+              "truncate",
+              "build_tools.code_outline"
+            ]
+          }
+        ]
+      }
+    },
+    "status": "hybrid (gemini-embedding-2 + bm25)"
+  }
+}

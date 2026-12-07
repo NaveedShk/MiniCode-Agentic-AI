@@ -1,0 +1,6 @@
+{
+  "id": "15_type_error_concat",
+  "category": "runtime",
+  "task": "summary raises a TypeError. Fix it.",
+  "test_command": "python -m unittest discover -q"
+}

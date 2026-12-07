@@ -1,0 +1,6 @@
+{
+  "id": "18_multi_file_logic",
+  "category": "multi-file",
+  "task": "Discount codes give the wrong price at checkout. Fix the bug.",
+  "test_command": "python -m unittest discover -q"
+}

@@ -1,0 +1,6 @@
+{
+  "id": "16_shallow_copy",
+  "category": "logic",
+  "task": "Changing one cell in the grid changes every row. Fix make_grid.",
+  "test_command": "python -m unittest discover -q"
+}

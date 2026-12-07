@@ -1,0 +1,6 @@
+{
+  "id": "11_dict_key_error",
+  "category": "runtime",
+  "task": "count_words crashes with a KeyError. Fix it.",
+  "test_command": "python -m unittest discover -q"
+}

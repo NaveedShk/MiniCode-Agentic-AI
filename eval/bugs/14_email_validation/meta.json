@@ -1,0 +1,6 @@
+{
+  "id": "14_email_validation",
+  "category": "validation",
+  "task": "register should validate input as its docstring says and raise ValueError on bad email or short password.",
+  "test_command": "python -m unittest discover -q"
+}

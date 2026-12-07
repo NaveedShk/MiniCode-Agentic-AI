@@ -1,0 +1,6 @@
+{
+  "id": "05_missing_validation",
+  "category": "validation",
+  "task": "withdraw should raise ValueError for negative amounts or when there is not enough balance. Add the validation.",
+  "test_command": "python -m unittest discover -q"
+}

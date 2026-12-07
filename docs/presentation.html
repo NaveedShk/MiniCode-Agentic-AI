@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiniCode · Presentation</title>
+<style>
+:root{
+  --bg:#fafaf9; --surface:#ffffff; --subtle:#f5f5f4; --line:#e7e5e4; --line-2:#d6d3d1;
+  --text:#1c1917; --muted:#57534e; --faint:#8a8580;
+  --accent:#0f766e; --accent-ink:#fff; --accent-soft:rgba(15,118,110,.09); --accent-line:rgba(15,118,110,.32);
+  --ok:#15803d; --bad:#b91c1c; --warn:#b45309;
+  --a1:#7c6fcd; --a2:#3b82f6; --a3:#16a34a; --a4:#ea580c; --a5:#db2777;
+  --sans:"Inter",ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"JetBrains Mono","Cascadia Code",Consolas,monospace;
+}
+:root.dark{
+  --bg:#111214; --surface:#17181b; --subtle:#1d1f23; --line:#26282d; --line-2:#3a3d44;
+  --text:#ececee; --muted:#a1a1aa; --faint:#71757e;
+  --accent:#2dd4bf; --accent-ink:#06201d; --accent-soft:rgba(45,212,191,.1); --accent-line:rgba(45,212,191,.35);
+  --ok:#4ade80; --bad:#f87171; --warn:#fbbf24;
+  --a1:#a397f0; --a2:#60a5fa; --a3:#4ade80; --a4:#fb923c; --a5:#f472b6;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0c0c0d;overflow:hidden;font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.stage{position:fixed;inset:0;display:grid;place-items:center}
+.deck{width:1280px;height:720px;position:relative;transform-origin:center center}
+.slide{position:absolute;inset:0;background:var(--bg);color:var(--text);padding:64px 80px;display:none;flex-direction:column;overflow:hidden}
+.slide.on{display:flex}
+.slide h1{font-size:60px;line-height:1.08;letter-spacing:-.035em;margin:0 0 18px}
+.slide h2{font-size:38px;line-height:1.15;letter-spacing:-.025em;margin:0 0 8px}
+.slide .sub{font-size:22px;color:var(--muted);margin:0 0 30px;max-width:1000px;line-height:1.45}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.grow{flex:1;min-height:0}
+.row{display:flex;gap:22px;align-items:flex-start}
+.col{flex:1;min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px 26px}
+.card h3{font-size:22px;margin:0 0 8px;letter-spacing:-.01em}
+.card p{font-size:17.5px;color:var(--muted);margin:0;line-height:1.5}
+.card.accent{border-color:var(--accent-line);background:var(--accent-soft)}
+.num{font-size:15px;font-weight:700;color:var(--accent);margin-bottom:10px;letter-spacing:.04em}
+.big{font-size:56px;font-weight:750;letter-spacing:-.04em;color:var(--accent);line-height:1}
+.vs{font-size:16px;color:var(--faint);margin-top:6px}
+ul.clean{list-style:none;padding:0;margin:0}
+ul.clean li{font-size:20px;line-height:1.45;padding:9px 0 9px 30px;position:relative;color:var(--text)}
+ul.clean li::before{content:"";position:absolute;left:4px;top:19px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+ul.clean li span{color:var(--muted)}
+code{font:16px var(--mono);background:var(--subtle);border:1px solid var(--line);padding:1px 6px;border-radius:6px}
+.mark{width:56px;height:56px;border-radius:15px;background:var(--text);color:var(--bg);display:grid;place-items:center;margin-bottom:28px}
+.mark svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:10px;vertical-align:1px}
+table.t{width:100%;border-collapse:collapse;font-size:18px;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+table.t th{text-align:left;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);background:var(--subtle);padding:12px 18px;border-bottom:1px solid var(--line)}
+table.t td{padding:12px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+table.t tr:last-child td{border-bottom:0}
+table.t td b{color:var(--text)}
+.bars{display:flex;flex-direction:column;gap:14px;margin-top:6px}
+.bar{display:grid;grid-template-columns:230px 1fr 70px;align-items:center;gap:16px;font-size:17px}
+.bar .track{height:26px;background:var(--subtle);border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.bar .fill{height:100%;background:var(--line-2);border-radius:8px}
+.bar .fill.acc{background:var(--accent)}
+.bar .v{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.shot{width:100%;border-radius:14px;border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.16);display:block}
+.cap{font-size:15px;color:var(--faint);margin-top:10px}
+svg.dia{width:100%;height:100%;display:block}
+.d-box{fill:var(--surface);stroke:var(--line-2);stroke-width:1.3}
+.d-cont{fill:var(--subtle);stroke:var(--line-2);stroke-width:1}
+.d-main{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+.d-line{fill:none;stroke:var(--faint);stroke-width:1.3}
+.d-arrow{fill:var(--faint)}
+.d-title{display:none}
+.d-name{font:600 13px var(--sans);fill:var(--text)}
+.d-body{font:11.5px var(--sans);fill:var(--muted)}
+.d-note{font:11.5px var(--sans);fill:var(--faint)}
+.foot{position:absolute;left:80px;right:80px;bottom:26px;display:flex;justify-content:space-between;font-size:13px;color:var(--faint)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.kpi .k{font-size:44px;font-weight:750;letter-spacing:-.04em;color:var(--accent);line-height:1.05}
+.kpi .l{font-size:15.5px;color:var(--muted);margin-top:6px;line-height:1.4}
+.pill{display:inline-block;font-size:13px;font-weight:650;padding:3px 10px;border-radius:20px;background:var(--accent-soft);color:var(--accent)}
+.title-slide{justify-content:center}
+.title-slide .team{display:flex;gap:40px;margin-top:44px;font-size:18px;color:var(--muted)}
+.title-slide .team b{display:block;color:var(--text);font-size:19px}
+/* chrome */
+.progress{position:fixed;left:0;bottom:0;height:3px;background:#2dd4bf;transition:width .2s;z-index:5}
+.hud{position:fixed;right:16px;bottom:12px;display:flex;gap:8px;align-items:center;z-index:5;opacity:.35;transition:opacity .2s}
+.hud:hover{opacity:1}
+.hud button{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#ddd;border-radius:8px;height:30px;min-width:30px;padding:0 10px;font:13px var(--sans);cursor:pointer}
+.hud span{color:#bbb;font:13px var(--sans);min-width:56px;text-align:center}
+.help{position:fixed;left:16px;bottom:12px;color:#888;font:12px var(--sans);z-index:5;opacity:.6}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{background:#fff;overflow:visible;height:auto}
+  .stage{position:static;display:block}
+  .deck{transform:none !important;width:1280px;height:auto}
+  .slide{position:relative;display:flex !important;width:1280px;height:720px;break-after:page}
+  .progress,.hud,.help{display:none}
+}
+</style>
+</head>
+<body>
+<div class="stage"><div class="deck" id="deck">
+
+<!-- 1 · Title -->
+<section class="slide title-slide">
+  <div class="mark"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div>
+  <div class="eyebrow">Agentic AI · BAI-7A</div>
+  <h1>MiniCode</h1>
+  <p class="sub" style="font-size:26px;margin-bottom:0">A multi-agent harness for code reading, generation, retrieval and debugging</p>
+  <div class="team">
+    <div><b>Rao Ghulam Mohiuddin</b>23K-0001 · Group Leader</div>
+    <div><b>Sheikh Naveed Azeemi</b>23K-0003</div>
+    <div><b>Arsh</b>23K-0078</div>
+    <div><b>Instructor</b>Farhan Feroze</div>
+  </div>
+</section>
+
+<!-- 2 · Problem -->
+<section class="slide">
+  <div class="eyebrow">The problem</div>
+  <h2>Developers need an AI that can work on the real project, not just talk about it</h2>
+  <p class="sub">Reading unfamiliar code, finding the right function and debugging take most of a developer's time.</p>
+  <div class="row grow" style="align-items:flex-start">
+    <div class="card col"><div class="num">01</div><h3>Chatbots can't see your project</h3><p>You copy and paste files. They can't search the codebase, apply edits, or run the tests to check a fix.</p></div>
+    <div class="card col"><div class="num">02</div><h3>Commercial agents are closed</h3><p>Powerful, but tied to one vendor's paid models and opaque about how they work.</p></div>
+    <div class="card col"><div class="num">03</div><h3>Agents guess, and testing is optional</h3><p>Bugs are located by reading code and error messages; whether changes get tested and reviewed is left to the model.</p></div>
+  </div>
+</section>
+
+<!-- 3 · Solution -->
+<section class="slide">
+  <div class="eyebrow">Our solution</div>
+  <h2>MiniCode: a team of AI agents that works on your codebase, safely</h2>
+  <p class="sub">Ask in plain English. MiniCode searches, explains, edits, tests and reviews, and shows every change as a diff for your approval.</p>
+  <div class="row grow" style="align-items:flex-start">
+    <div class="card col"><h3>Multi-agent team</h3><p>An Orchestrator plans; a Retriever, Coder, Debugger and Reviewer do the work.</p></div>
+    <div class="card col"><h3>Model-agnostic and free</h3><p>Groq, Gemini, Claude, Ollama… with automatic fallback. Python standard library only.</p></div>
+    <div class="card col"><h3>Evidence-driven</h3><p>Finds bugs from test coverage and runtime values, not guesswork.</p></div>
+    <div class="card col accent"><h3>Always verified</h3><p>Every change is approved by you, then tested and reviewed, enforced by code.</p></div>
+  </div>
+</section>
+
+<!-- 4 · Architecture -->
+<section class="slide">
+  <div class="eyebrow">Architecture</div>
+  <h2>Layered design: the AI never touches files directly</h2>
+  <div class="row grow" style="margin-top:14px">
+    <div style="flex:1.45;min-width:0">
+<svg class="dia" viewBox="0 40 760 580" role="img" aria-label="MiniCode architecture">
+<defs><marker id="pA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-arrow"/></marker></defs>
+<g class="d-line"><path d="M572 80H588" marker-end="url(#pA)"/><path d="M298 108V136" marker-end="url(#pA)"/><path d="M98.5 224V248" marker-end="url(#pA)"/><path d="M231.5 224V248" marker-end="url(#pA)"/><path d="M364.5 224V248" marker-end="url(#pA)"/><path d="M497.5 224V248" marker-end="url(#pA)"/><path d="M298 320V348" marker-end="url(#pA)"/><path d="M298 524V552" marker-end="url(#pA)"/><path d="M572 196H588" marker-start="url(#pA)" marker-end="url(#pA)"/></g>
+<rect class="d-box" x="24" y="52" width="548" height="56" rx="8"/><text class="d-name" x="36" y="76">Web page (browser) or terminal chat</text><text class="d-body" x="36" y="92">index.html + web.py, or cli.py · where you type, watch and approve</text>
+<rect class="d-box" x="588" y="52" width="148" height="56" rx="8"/><text class="d-name" x="600" y="76">Saved sessions</text><text class="d-body" x="600" y="92">~/.minicode</text>
+<rect class="d-cont" x="24" y="136" width="548" height="184" rx="8"/><text class="d-name" x="40" y="157">AI agents · agent.py</text>
+<rect class="d-main" x="40" y="168" width="516" height="56" rx="8"/><text class="d-name" x="52" y="192">Orchestrator</text><text class="d-body" x="52" y="208">reads your request, plans, hands out tasks, writes the summary</text>
+<rect class="d-box" x="40" y="248" width="117" height="56" rx="8"/><text class="d-name" x="52" y="272">Retriever</text><text class="d-body" x="52" y="288">finds code</text>
+<rect class="d-box" x="173" y="248" width="117" height="56" rx="8"/><text class="d-name" x="185" y="272">Coder</text><text class="d-body" x="185" y="288">writes code</text>
+<rect class="d-box" x="306" y="248" width="117" height="56" rx="8"/><text class="d-name" x="318" y="272">Debugger</text><text class="d-body" x="318" y="288">fixes bugs</text>
+<rect class="d-box" x="439" y="248" width="117" height="56" rx="8"/><text class="d-name" x="451" y="272">Reviewer</text><text class="d-body" x="451" y="288">checks diffs</text>
+<rect class="d-box" x="588" y="136" width="148" height="120" rx="8"/><text class="d-name" x="600" y="160">AI models</text><text class="d-body" x="600" y="176">llm.py</text><text class="d-body" x="600" y="192">the agents' brains:</text><text class="d-body" x="600" y="208">Groq, Gemini,</text><text class="d-body" x="600" y="224">Claude, Ollama</text><text class="d-body" x="600" y="240">+ fallback, cascade</text>
+<rect class="d-cont" x="24" y="348" width="548" height="176" rx="8"/><text class="d-name" x="40" y="369">Tools + safety · tools.py</text>
+<rect class="d-box" x="40" y="380" width="250" height="56" rx="8"/><text class="d-name" x="52" y="404">Code index</text><text class="d-body" x="52" y="420">index.py · find functions by name</text>
+<rect class="d-box" x="306" y="380" width="250" height="56" rx="8"/><text class="d-name" x="318" y="404">Semantic search</text><text class="d-body" x="318" y="420">semantic.py · find code by meaning</text>
+<rect class="d-box" x="40" y="452" width="250" height="56" rx="8"/><text class="d-name" x="52" y="476">Fault localisation</text><text class="d-body" x="52" y="492">faultloc.py · locate bugs via tests</text>
+<rect class="d-box" x="306" y="452" width="250" height="56" rx="8"/><text class="d-name" x="318" y="476">Files and commands</text><text class="d-body" x="318" y="492">read, edit, run, with approval</text>
+<rect class="d-box" x="24" y="552" width="548" height="56" rx="8"/><text class="d-name" x="36" y="576">Your project folder</text><text class="d-body" x="36" y="592">code, tests and MINICODE.md · changed only after you approve</text>
+</svg>
+    </div>
+    <div style="flex:1;min-width:0;padding-top:10px">
+      <ul class="clean">
+        <li>Interfaces <span>— web page and terminal</span></li>
+        <li>Agents <span>— one Orchestrator, four specialists</span></li>
+        <li>Models <span>— any provider through one interface</span></li>
+        <li>Tools <span>— the only way to read, search, edit and run</span></li>
+        <li>Your code <span>— changed only after approval</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · Agents -->
+<section class="slide">
+  <div class="eyebrow">The agent team</div>
+  <h2>Five agents, each with one job and only the tools it needs</h2>
+  <p class="sub">Specialists start with a fresh, short context for every task; the Retriever and Reviewer are read-only.</p>
+  <table class="t">
+    <tr><th>Agent</th><th>Job</th><th>Can edit files?</th></tr>
+    <tr><td><span class="dot" style="background:var(--a1)"></span><b>Orchestrator</b></td><td>Plans, delegates, verifies, writes the summary; applies the scope rule</td><td>No</td></tr>
+    <tr><td><span class="dot" style="background:var(--a2)"></span><b>Retriever</b></td><td>Finds files, functions and usages: by name, by meaning, by text</td><td>No (read-only)</td></tr>
+    <tr><td><span class="dot" style="background:var(--a3)"></span><b>Coder</b></td><td>Writes new code and edits existing code with exact-match edits</td><td>Yes, with approval</td></tr>
+    <tr><td><span class="dot" style="background:var(--a4)"></span><b>Debugger</b></td><td>Runs tests, reads the failure and the fault report, fixes the cause</td><td>Yes, with approval</td></tr>
+    <tr><td><span class="dot" style="background:var(--a5)"></span><b>Reviewer</b></td><td>Checks the final diff for bugs and unintended changes</td><td>No (read-only)</td></tr>
+  </table>
+</section>
+
+<!-- 6 · Agent loop -->
+<section class="slide">
+  <div class="eyebrow">How an agent works</div>
+  <h2>The agentic loop: think, use a tool, look at the result, repeat</h2>
+  <div class="row grow" style="margin-top:20px;align-items:center">
+    <div style="flex:1.5;min-width:0">
+<svg class="dia" viewBox="0 90 760 200" role="img" aria-label="The agent loop">
+<defs><marker id="pL" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-arrow"/></marker></defs>
+<g class="d-line"><path d="M154 138H196" marker-end="url(#pL)"/><path d="M386 138H418" marker-end="url(#pL)"/><path d="M542 138H600" marker-end="url(#pL)"/><path d="M480 174V220" marker-end="url(#pL)"/><path d="M395 248H386" marker-end="url(#pL)"/><path d="M291 220V166" marker-end="url(#pL)"/></g>
+<rect class="d-box" x="24" y="110" width="130" height="56" rx="8"/><text class="d-name" x="36" y="134">Task</text><text class="d-body" x="36" y="150">request or sub-task</text>
+<rect class="d-main" x="196" y="110" width="190" height="56" rx="8"/><text class="d-name" x="208" y="134">Model decides</text><text class="d-body" x="208" y="150">reads history + tool list</text>
+<polygon class="d-box" points="418,138 480,102 542,138 480,174"/><text class="d-name" x="480" y="142" text-anchor="middle" style="font-weight:400">Tool call?</text>
+<rect class="d-box" x="600" y="110" width="136" height="56" rx="8"/><text class="d-name" x="612" y="134">Final answer</text><text class="d-body" x="612" y="150">the loop ends</text>
+<rect class="d-box" x="395" y="220" width="170" height="56" rx="8"/><text class="d-name" x="407" y="244">Run the tool</text><text class="d-body" x="407" y="260">safety checks, approval</text>
+<rect class="d-box" x="196" y="220" width="190" height="56" rx="8"/><text class="d-name" x="208" y="244">Result added</text><text class="d-body" x="208" y="260">to the conversation</text>
+<text class="d-note" x="571" y="130" text-anchor="middle">no</text><text class="d-note" x="490" y="202">yes</text><text class="d-note" x="283" y="196" text-anchor="end">repeat (step limit)</text>
+</svg>
+    </div>
+    <div style="flex:1;min-width:0">
+      <ul class="clean">
+        <li>Tools are described to the model as JSON <span>— it replies with a structured call</span></li>
+        <li>Errors come back as text <span>— the agent corrects itself</span></li>
+        <li>Step limits <span>— 25 per specialist, 15 for the Orchestrator</span></li>
+        <li>Multi-agent <span>= the Orchestrator's tools start other agents' loops</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · Multi-agent workflow -->
+<section class="slide">
+  <div class="eyebrow">Multi-agent workflow</div>
+  <h2>Every change is approved by you, then tested; failures loop through the Debugger</h2>
+  <div class="grow" style="margin-top:6px">
+<svg class="dia" viewBox="0 52 760 320" role="img" aria-label="How the agent team handles a change">
+<defs><marker id="pB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-arrow"/></marker></defs>
+<g class="d-line"><path d="M148 92H171" marker-end="url(#pB)"/><path d="M295 92H318" marker-end="url(#pB)"/><path d="M442 92H465" marker-end="url(#pB)"/><path d="M589 92H612" marker-end="url(#pB)"/><path d="M674 120V176" marker-end="url(#pB)"/><path d="M612 204H587" marker-end="url(#pB)"/><path d="M467 204H442" marker-end="url(#pB)"/><path d="M318 204H295" marker-end="url(#pB)"/><path d="M527 238V286" marker-end="url(#pB)"/><path d="M589 322H674V232" marker-end="url(#pB)"/></g>
+<rect class="d-box" x="24" y="64" width="124" height="56" rx="8"/><text class="d-name" x="36" y="88">Your request</text><text class="d-body" x="36" y="104">plain English</text>
+<rect class="d-box" x="171" y="64" width="124" height="56" rx="8"/><text class="d-name" x="183" y="88">Orchestrator</text><text class="d-body" x="183" y="104">plans the steps</text>
+<rect class="d-box" x="318" y="64" width="124" height="56" rx="8"/><text class="d-name" x="330" y="88">Retriever</text><text class="d-body" x="330" y="104">finds the code</text>
+<rect class="d-box" x="465" y="64" width="124" height="56" rx="8"/><text class="d-name" x="477" y="88">Coder</text><text class="d-body" x="477" y="104">proposes a diff</text>
+<rect class="d-main" x="612" y="64" width="124" height="56" rx="8"/><text class="d-name" x="624" y="88">You</text><text class="d-body" x="624" y="104">approve it</text>
+<rect class="d-box" x="612" y="176" width="124" height="56" rx="8"/><text class="d-name" x="624" y="200">Run the tests</text><text class="d-body" x="624" y="216">automatic</text>
+<polygon class="d-box" points="467,204 527,170 587,204 527,238"/><text class="d-name" x="527" y="208" text-anchor="middle" style="font-weight:400">Pass?</text>
+<rect class="d-box" x="318" y="176" width="124" height="56" rx="8"/><text class="d-name" x="330" y="200">Reviewer</text><text class="d-body" x="330" y="216">checks the diff</text>
+<rect class="d-box" x="171" y="176" width="124" height="56" rx="8"/><text class="d-name" x="183" y="200">Summary</text><text class="d-body" x="183" y="216">sent to you</text>
+<rect class="d-box" x="465" y="286" width="124" height="72" rx="8"/><text class="d-name" x="477" y="310">Debugger</text><text class="d-body" x="477" y="326">uses the report,</text><text class="d-body" x="477" y="342">fixes the cause</text>
+<text class="d-note" x="454" y="196" text-anchor="middle">yes</text><text class="d-note" x="535" y="266">no</text><text class="d-note" x="666" y="266" text-anchor="end">retry, max 3 rounds</text>
+</svg>
+  </div>
+  <p class="cap" style="font-size:17px;margin:0">The test-and-retry loop is enforced by MiniCode's code, not left to the AI.</p>
+</section>
+
+<!-- 8 · Single vs multi -->
+<section class="slide">
+  <div class="eyebrow">Two modes</div>
+  <h2>Single agent vs multi-agent: same tools, different organisation</h2>
+  <table class="t" style="margin-top:18px">
+    <tr><th></th><th>Single agent</th><th>Multi-agent (default)</th></tr>
+    <tr><td><b>Structure</b></td><td>One agent, all 10 tools</td><td>Orchestrator + 4 specialists with limited tools</td></tr>
+    <tr><td><b>Context</b></td><td>One long, growing conversation</td><td>Fresh, focused context per sub-task</td></tr>
+    <tr><td><b>Tests after a change</b></td><td>If the model decides to</td><td><b>Always</b> (code-enforced)</td></tr>
+    <tr><td><b>Code review</b></td><td>None</td><td>Reviewer checks every diff</td></tr>
+    <tr><td><b>Model calls per bug</b></td><td>≈ 10 · bugs fixed 19/20</td><td>≈ 13–31 · bugs fixed 13/13 and 8/8</td></tr>
+    <tr><td><b>Best for</b></td><td>Questions, small edits</td><td>Bug fixes, multi-file changes, verified work</td></tr>
+  </table>
+  <p class="cap" style="font-size:16px">The single agent is the baseline of our ablation study: multi-agent adds verification and structure at about 1.5–3× the model calls.</p>
+</section>
+
+<!-- 9 · Finding code -->
+<section class="slide">
+  <div class="eyebrow">Finding code</div>
+  <h2>Retrieval by name and by meaning</h2>
+  <div class="row grow" style="margin-top:22px">
+    <div class="card col"><h3>Code index · by name</h3><p>Python's own parser lists every function and class with file and line numbers. Exact, case-insensitive, partial and fuzzy matching (<code>placeorder</code> → <code>place_order</code>).</p>
+      <div style="margin-top:26px"><div class="big">100%</div><div class="vs">20/20 lookups · about 0.5 ms each</div></div></div>
+    <div class="card col"><h3>Semantic search · by meaning</h3><p>Functions become embeddings (768 numbers), combined with BM25 keyword scoring: <i>"URL-friendly string"</i> finds <code>slugify</code>.</p>
+      <div class="bars" style="margin-top:22px">
+        <div class="bar"><span>Keywords only</span><div class="track"><div class="fill" style="width:42%"></div></div><span class="v">33–50%</span></div>
+        <div class="bar"><span><b>MiniCode hybrid</b></span><div class="track"><div class="fill acc" style="width:82%"></div></div><span class="v">81–83%</span></div>
+      </div><div class="vs" style="margin-top:10px">right function ranked first, 28 questions without the function's name</div></div>
+  </div>
+</section>
+
+<!-- 10 · Fault localisation -->
+<section class="slide">
+  <div class="eyebrow">Innovation 1 · Evidence-driven debugging</div>
+  <h2>Fault localisation finds the bug from test evidence</h2>
+  <div class="row grow" style="margin-top:20px">
+    <div class="col">
+      <ul class="clean">
+        <li>Run every test separately <span>and record which lines it executes</span></li>
+        <li>Score each line with the <b>Ochiai</b> formula <span>— run by failing tests, not by passing ones</span></li>
+        <li>Capture the <b>actual variable values</b> at the failure <span>— e.g. <code>n=0.0, steps=1682751</code></span></li>
+        <li>Infinite loops are cut off <span>and reported, never hang</span></li>
+      </ul>
+    </div>
+    <div class="card col">
+      <h3>Is the buggy function ranked first?</h3>
+      <div class="bars" style="margin-top:24px">
+        <div class="bar"><span>Error message only</span><div class="track"><div class="fill" style="width:37%"></div></div><span class="v">37%</span></div>
+        <div class="bar"><span><b>MiniCode</b></span><div class="track"><div class="fill acc" style="width:89%"></div></div><span class="v">89%</span></div>
+      </div>
+      <p style="margin-top:22px">19 benchmark bugs · 100% in the top 3. When code returns a wrong value instead of crashing, the error points at the test, not the bug.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · Models -->
+<section class="slide">
+  <div class="eyebrow">Innovation 2 · Model-agnostic and cost-aware</div>
+  <h2>Any model, automatic fallback, and a cheap-to-strong cascade</h2>
+  <div class="row grow" style="margin-top:20px">
+    <div class="col">
+      <ul class="clean">
+        <li><b>auto</b> <span>— every provider with a key: Groq first, Gemini last</span></li>
+        <li><b>Fallback</b> <span>— quota out, no response in 25 s, or bad key → next model or key, shown live</span></li>
+        <li><b>Cascade</b> <span>— start cheap; escalate only when tests fail, the Reviewer rejects, or the model errors</span></li>
+        <li>Keys in environment variables <span>— never in project files</span></li>
+      </ul>
+    </div>
+    <div class="card col">
+      <h3>Cascade vs strong model only (8 bugs)</h3>
+      <div class="row" style="margin-top:20px;gap:14px">
+        <div class="col"><div class="big">−52%</div><div class="vs">model calls</div></div>
+        <div class="col"><div class="big">−39%</div><div class="vs">tokens</div></div>
+        <div class="col"><div class="big">−43%</div><div class="vs">time</div></div>
+      </div>
+      <p style="margin-top:22px">Same success: 8/8 fixed. 0% of tokens on the expensive model.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · Safety & scope -->
+<section class="slide">
+  <div class="eyebrow">Innovation 3 · Safe and verified</div>
+  <h2>Nothing changes without you, and nothing goes untested</h2>
+  <div class="row grow" style="margin-top:20px">
+    <div class="col">
+      <ul class="clean">
+        <li>Every edit shown as a <b>diff</b> <span>— approve, reject, or undo later</span></li>
+        <li>Edits must match exactly once <span>— failures are loud, never silent</span></li>
+        <li>Project folder boundary <span>— other folders need permission; credentials and system folders always blocked</span></li>
+        <li>Command rules <span>— safe list, block list, timeouts, approval for the rest</span></li>
+        <li>Local-only server <span>— protected against other websites</span></li>
+      </ul>
+    </div>
+    <div class="card col accent">
+      <h3>Scope guardrail</h3>
+      <p>Answers only programming and software questions; politely declines everything else, without using any tools.</p>
+      <div style="margin-top:26px"><div class="big">24/24</div><div class="vs">including "a poem about recursion" and an "ignore your instructions" trick</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Open protocols -->
+<section class="slide">
+  <div class="eyebrow">Innovation 4 · Open protocols</div>
+  <h2>MCP and A2A: open to outside tools and agents</h2>
+  <div class="row grow" style="margin-top:20px;align-items:stretch">
+    <div class="card col">
+      <div class="num">MCP · Model Context Protocol</div>
+      <h3>Tools and data, both ways</h3>
+      <ul class="clean" style="margin-top:10px">
+        <li><b>Server:</b> Claude Code or Cursor get our <b>fault localisation</b>, <b>semantic search</b>, resources and prompts <span>— stdio or HTTP, read-only by default</span></li>
+        <li><b>Client:</b> plug in any MCP server <span>— chosen agents only, approval unless allowlisted, live progress, Stop cancels</span></li>
+      </ul>
+    </div>
+    <div class="card col accent">
+      <div class="num">A2A · Agent2Agent protocol</div>
+      <h3>Agents as network services</h3>
+      <ul class="clean" style="margin-top:10px">
+        <li><b>Serve</b> any agent with an <b>Agent Card</b>; its steps <b>stream live</b>, remote edits pause in <b>input-required</b> <span>— you approve them</span></li>
+        <li><b>Discover</b> new agents: a <b>Security Reviewer</b> joins and checks every diff <span>— local fallback if offline</span></li>
+      </ul>
+    </div>
+  </div>
+  <p class="sub" style="font-size:18px;margin:18px 0 0">Standard library only (JSON-RPC 2.0) · 26 automated tests · a Connections tab shows every server and agent</p>
+</section>
+
+<!-- 13 · The product -->
+<section class="slide" style="padding-bottom:40px">
+  <div class="eyebrow">The product</div>
+  <h2>A live view of the agents at work</h2>
+  <div class="grow" style="margin-top:12px;display:flex;gap:26px;min-height:0">
+    <div style="flex:1.7;min-width:0;overflow:hidden"><img class="shot" src="assets/img/ui-approval.png" alt="MiniCode paused at an approval card"></div>
+    <div style="flex:1;min-width:0">
+      <ul class="clean">
+        <li>Agent timeline <span>— every step, click for its result</span></li>
+        <li>Approval card <span>— the agent waits for you</span></li>
+        <li>Files, Search, Changes, Usage <span>— in the inspector</span></li>
+        <li>Saved sessions <span>— reopen and continue</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 14 · Welcome & sessions -->
+<section class="slide" style="padding-bottom:40px">
+  <div class="eyebrow">The product</div>
+  <h2>Start fresh, connect any codebase, pick up where you left off</h2>
+  <div class="grow" style="margin-top:12px;display:flex;gap:26px;min-height:0">
+    <div style="flex:1.7;min-width:0;overflow:hidden"><img class="shot" src="assets/img/ui-welcome.png" alt="MiniCode welcome screen"></div>
+    <div style="flex:1;min-width:0">
+      <ul class="clean">
+        <li>One-click launcher <span>— desktop shortcut</span></li>
+        <li>Windows folder picker <span>— or paste a path</span></li>
+        <li>Recent sessions and projects</li>
+        <li>Light and dark themes</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 15 · Results -->
+<section class="slide">
+  <div class="eyebrow">Evaluation</div>
+  <h2>Measured on a 20-bug benchmark and four test sets</h2>
+  <div class="kpis" style="margin-top:24px">
+    <div class="kpi"><div class="k">100%</div><div class="l">find a function by name<br>(20/20)</div></div>
+    <div class="kpi"><div class="k">81–83%</div><div class="l">semantic search top-1<br>(keywords: 33–50%)</div></div>
+    <div class="kpi"><div class="k">89%</div><div class="l">bug located first<br>(error message: 37%)</div></div>
+    <div class="kpi"><div class="k">24/24</div><div class="l">scope guardrail<br>questions</div></div>
+    <div class="kpi"><div class="k">19/20</div><div class="l">bugs fixed,<br>single agent</div></div>
+    <div class="kpi"><div class="k">21/21</div><div class="l">bugs fixed, multi-agent<br>(13/13 + 8/8, two models)</div></div>
+    <div class="kpi"><div class="k">−39%</div><div class="l">tokens with the cascade,<br>same success</div></div>
+    <div class="kpi"><div class="k">68</div><div class="l">automated tests,<br>no API key needed</div></div>
+  </div>
+  <p class="cap" style="font-size:15px;margin-top:18px">Free-tier daily limits cut some runs short; model comparisons use the cases each run completed. Full data: eval/results/REPORT.md</p>
+</section>
+
+<!-- 16 · USP -->
+<section class="slide">
+  <div class="eyebrow">What makes it different</div>
+  <h2>Three things mainstream coding agents don't build in, each one measured</h2>
+  <div class="row grow" style="margin-top:22px;align-items:flex-start">
+    <div class="card col"><div class="num">USP 1</div><h3>Evidence-driven debugging</h3><p>Test coverage + runtime values point the AI at the bug: 89% vs 37%.</p></div>
+    <div class="card col"><div class="num">USP 2</div><h3>Cost-aware cascade, any provider</h3><p>Cheap model first, strong model only on evidence: −39% tokens at equal success.</p></div>
+    <div class="card col"><div class="num">USP 3</div><h3>Guaranteed verification</h3><p>Approval, tests and review enforced by code, not left to the model.</p></div>
+  </div>
+  <p class="sub" style="font-size:19px;margin:22px 0 0">Plus: free tiers, nothing to install, a programming-only guardrail, open and fully measurable.</p>
+</section>
+
+<!-- 17 · Limitations -->
+<section class="slide">
+  <div class="eyebrow">Honest assessment</div>
+  <h2>Limitations and future work</h2>
+  <div class="row grow" style="margin-top:22px">
+    <div class="card col"><h3>Limitations</h3>
+      <ul class="clean" style="margin-top:6px">
+        <li style="font-size:17.5px">Small to medium Python projects</li>
+        <li style="font-size:17.5px">Fault localisation needs good unit tests</li>
+        <li style="font-size:17.5px">Free-tier quotas limit daily use</li>
+        <li style="font-size:17.5px">Guardrail is a rule, not a hard filter</li>
+        <li style="font-size:17.5px">Cascade escalation proven by tests, not yet live</li>
+      </ul></div>
+    <div class="card col"><h3>Future work</h3>
+      <ul class="clean" style="margin-top:6px">
+        <li style="font-size:17.5px">Git branches and commits per task</li>
+        <li style="font-size:17.5px">Persistent index for large repositories</li>
+        <li style="font-size:17.5px">More languages via tree-sitter</li>
+        <li style="font-size:17.5px">IDE extension, Docker sandbox</li>
+        <li style="font-size:17.5px">Larger evaluation (e.g. SWE-bench Lite)</li>
+      </ul></div>
+  </div>
+</section>
+
+<!-- 18 · Thank you -->
+<section class="slide title-slide">
+  <div class="mark"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div>
+  <div class="eyebrow">Live demo · Questions</div>
+  <h1>Thank you</h1>
+  <p class="sub" style="margin-bottom:0">MiniCode — an open, model-agnostic multi-agent coding assistant that debugs from evidence, saves cost by escalating only when needed, and always verifies its own changes.</p>
+  <div class="team"><div><b>Demo</b>library-manager: search → fix failing tests → guardrail → sessions</div></div>
+</section>
+
+</div></div>
+
+<div class="progress" id="progress"></div>
+<div class="help">← → navigate · F full screen · T theme · P print / PDF</div>
+<div class="hud"><button id="prev" title="Previous">‹</button><span id="count"></span><button id="next" title="Next">›</button><button id="fs" title="Full screen">⤢</button></div>
+
+<script>
+(() => {
+  const slides = [...document.querySelectorAll(".slide")];
+  const deck = document.getElementById("deck");
+  let i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1));
+  const show = n => {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle("on", k === i));
+    document.getElementById("count").textContent = `${i + 1} / ${slides.length}`;
+    document.getElementById("progress").style.width = `${(i + 1) / slides.length * 100}%`;
+    history.replaceState(null, "", `#${i + 1}`);
+  };
+  const fit = () => { const s = Math.min(innerWidth / 1280, innerHeight / 720); deck.style.transform = `scale(${s})`; };
+  addEventListener("resize", fit); fit();
+  addEventListener("keydown", e => {
+    if (["ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) { e.preventDefault(); show(i + 1); }
+    else if (["ArrowLeft", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); show(i - 1); }
+    else if (e.key === "Home") show(0);
+    else if (e.key === "End") show(slides.length - 1);
+    else if (e.key.toLowerCase() === "f") toggleFs();
+    else if (e.key.toLowerCase() === "t") document.documentElement.classList.toggle("dark");
+    else if (e.key.toLowerCase() === "p") print();
+  });
+  const toggleFs = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  document.getElementById("prev").onclick = () => show(i - 1);
+  document.getElementById("next").onclick = () => show(i + 1);
+  document.getElementById("fs").onclick = toggleFs;
+  document.querySelector(".stage").addEventListener("click", e => { if (e.target.closest("a,button")) return; show(e.clientX > innerWidth / 3 ? i + 1 : i - 1); });
+  show(i);
+})();
+</script>
+</body>
+</html>

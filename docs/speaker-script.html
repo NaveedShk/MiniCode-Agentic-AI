@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MiniCode · Speaker Script (Slides 9–12, 15–18)</title>
+<style>
+@page{size:A4;margin:18mm 18mm 20mm}
+*{box-sizing:border-box}
+body{margin:0;font:11pt/1.6 "Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;color:#1c1917;background:#fff}
+.page{max-width:180mm;margin:0 auto}
+header{border-bottom:2px solid #0f766e;padding-bottom:10px;margin-bottom:16px;display:flex;align-items:flex-end;gap:14px}
+.mark{width:34px;height:34px;border-radius:9px;background:#1c1917;color:#fff;display:grid;place-items:center;flex:none}
+.mark svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+h1{font-size:20pt;margin:0;letter-spacing:-.02em;line-height:1.15}
+.subtitle{color:#57534e;font-size:10.5pt;margin-top:2px}
+.overview{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px}
+.box{border:1px solid #e7e5e4;border-radius:8px;padding:9px 12px;background:#fafaf9;font-size:9.8pt}
+.box b{display:block;font-size:8.5pt;letter-spacing:.06em;text-transform:uppercase;color:#0f766e;margin-bottom:3px}
+table.run{width:100%;border-collapse:collapse;font-size:9.5pt}
+table.run td{padding:2px 0}
+table.run td:last-child{text-align:right;color:#57534e;white-space:nowrap}
+section{border-top:1px solid #e7e5e4;padding-top:12px;margin-top:14px;break-inside:avoid-page}
+section h2{font-size:13pt;margin:0 0 6px;display:flex;align-items:baseline;gap:10px}
+section h2 .n{background:#0f766e;color:#fff;font-size:9pt;font-weight:700;border-radius:20px;padding:1px 9px;letter-spacing:.03em}
+section h2 .t{font-size:9.5pt;font-weight:500;color:#8a8580;margin-left:auto}
+p{margin:6px 0}
+ul{margin:4px 0 6px;padding-left:18px} li{margin:2px 0}
+.cue{font-style:italic;color:#0f766e;font-size:9.5pt}
+.transition{margin-top:8px;padding:6px 10px;border-left:3px solid #0f766e;background:#f0f7f6;font-size:10pt}
+.transition .cue{margin-right:4px}
+b.num{color:#0f766e}
+.tips{margin-top:20px;border:1px solid #e7e5e4;border-radius:8px;padding:10px 14px;background:#fafaf9;break-inside:avoid-page}
+.tips h3{margin:0 0 4px;font-size:11pt}
+footer{margin-top:16px;font-size:8.5pt;color:#8a8580;text-align:center}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <div class="mark"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div>
+  <div>
+    <h1>MiniCode · Speaker Script</h1>
+    <div class="subtitle">Slides 9–12 and 15–18 · Agentic AI, BAI-7A</div>
+  </div>
+</header>
+
+<div class="overview">
+  <div class="box"><b>Running order and timing</b>
+    <table class="run">
+      <tr><td>9 · Finding code</td><td>~60 s</td></tr>
+      <tr><td>10 · Fault localisation</td><td>~70 s</td></tr>
+      <tr><td>11 · Models, fallback and cascade</td><td>~70 s</td></tr>
+      <tr><td>12 · Safety and scope</td><td>~60 s</td></tr>
+      <tr><td>15 · Evaluation</td><td>~60 s</td></tr>
+      <tr><td>16 · What makes it different</td><td>~50 s</td></tr>
+      <tr><td>17 · Limitations and future work</td><td>~45 s</td></tr>
+      <tr><td>18 · Thank you and demo</td><td>~20 s + demo</td></tr>
+      <tr><td><b style="display:inline;color:#1c1917;text-transform:none;letter-spacing:0;font-size:9.5pt">Total</b></td><td><b style="display:inline;color:#1c1917;text-transform:none;letter-spacing:0;font-size:9.5pt">about 8 minutes</b></td></tr>
+    </table></div>
+  <div class="box"><b>How to read this script</b>
+    Plain text is spoken. <span class="cue">[Italic teal text in brackets]</span> is a cue for you, not a line to say. Shaded lines at the end of a slide are the transition to the next one.<br><br>
+    Slides 13–14 (product screenshots) are not scripted here; the transition from slide 12 leads into them.</div>
+</div>
+
+<section>
+  <h2><span class="n">SLIDE 9</span>Finding code<span class="t">~60 s</span></h2>
+  <p>"Before an AI can fix code, it has to <b>find</b> the right code. MiniCode does this in two ways.</p>
+  <p><span class="cue">[point left]</span> The first is <b>by name</b>. MiniCode uses Python's own parser to build an index of every function and class, with its file and line numbers. If you ask for <i>login</i>, you get exactly that function, not the whole file. It even handles typos: <i>placeorder</i> finds <i>place_order</i>. In our test it found the right function <b class="num">20 times out of 20</b>, in about half a millisecond each.</p>
+  <p><span class="cue">[point right]</span> The second is <b>by meaning</b>. Often you don't know the name; you only know what the code does. So we turn every function into an <i>embedding</i>, a list of numbers that captures its meaning, and combine it with classic keyword scoring. Ask for <i>'a URL-friendly string'</i> and it finds <i>slugify</i>, even though no word matches.</p>
+  <p>On 28 questions that never mention the function's name, keyword search alone found the right one first <b class="num">33 to 50%</b> of the time. Our hybrid search: <b class="num">81 to 83%</b>."</p>
+  <div class="transition"><span class="cue">[transition]</span> "Finding code is one thing. Finding the <b>bug</b> is harder."</div>
+</section>
+
+<section>
+  <h2><span class="n">SLIDE 10</span>Fault localisation<span class="t">~70 s</span></h2>
+  <p>"This is our first innovation: <b>evidence-driven debugging</b>.</p>
+  <p>Most AI agents find bugs by reading the code and the error message, and making an educated guess. MiniCode first collects <b>evidence</b>. It runs every test separately and records which lines of code each test executes. Then it scores every line with the <b>Ochiai formula</b>. The idea is simple: a line that the <i>failing</i> tests run, but the <i>passing</i> tests don't, is suspicious.</p>
+  <p>It also captures the <b>actual variable values</b> at the moment a test failed. For example, for an infinite-loop bug it reported <i>n equals 0.0</i> and <i>steps equals 1.6 million</i>, which shows the bug immediately. And if a test hangs, MiniCode cuts it off and reports it instead of freezing.</p>
+  <p><span class="cue">[point to the bars]</span> The result: using the error message alone, the buggy function is identified first only <b class="num">37%</b> of the time. With our fault localisation, <b class="num">89%</b>, and it's in the top 3 in every case. The reason is that when code returns a <i>wrong value</i> instead of crashing, the error points at the test, not at the bug."</p>
+  <div class="transition"><span class="cue">[transition]</span> "The second innovation is about the AI models themselves."</div>
+</section>
+
+<section>
+  <h2><span class="n">SLIDE 11</span>Models, fallback and cascade<span class="t">~70 s</span></h2>
+  <p>"MiniCode is <b>model-agnostic</b>. It works with Groq, Gemini, Claude, OpenRouter, or a local model, and switching is one setting.</p>
+  <p>By default, in <b>auto</b> mode, it uses every provider you have a key for: Groq first, Gemini as a last resort.</p>
+  <p><b>Fallback</b> handles availability. If a model runs out of its daily quota, doesn't answer within 25 seconds, or its key is revoked, MiniCode moves to the next model or key automatically and shows the switch live.</p>
+  <p>The <b>cascade</b> handles cost. Every task starts on a <b>cheap, fast</b> model. MiniCode moves the whole team to a <b>strong</b> model only when there's evidence it's needed: the tests failed, the Reviewer rejected the change, or the cheap model errored.</p>
+  <p><span class="cue">[point to the numbers]</span> We compared this against using the strong model for everything, on the same 8 bugs. Same success, 8 out of 8, but <b class="num">52% fewer model calls, 39% fewer tokens, and 43% less time</b>, with <b>zero</b> tokens spent on the expensive model. <span class="cue">[pause]</span> To be transparent: the cheap model solved all 8 on its own, so escalation wasn't needed in these runs. The escalation itself is verified by our automated tests."</p>
+  <div class="transition"><span class="cue">[transition]</span> "Cheap and smart is good, but only if it's also safe."</div>
+</section>
+
+<section>
+  <h2><span class="n">SLIDE 12</span>Safety and scope<span class="t">~60 s</span></h2>
+  <p>"Our third principle: <b>nothing changes without you, and nothing goes untested.</b> <span class="cue">[go down the list]</span></p>
+  <ul>
+    <li>Every edit appears as a <b>diff</b>. You approve or reject it, and you can undo it later.</li>
+    <li>Edits must match the existing code <b>exactly once</b>. If not, the edit is refused, so a file is never changed by guessing.</li>
+    <li>MiniCode stays inside the <b>project folder</b>. Any other folder needs your permission, and credential and system folders are <b>always</b> blocked.</li>
+    <li>Commands follow rules: a safe list, a block list, time limits, and approval for anything unknown.</li>
+    <li>The web server only runs <b>locally</b> and rejects requests from other websites.</li>
+  </ul>
+  <p><span class="cue">[point right]</span> We also added a <b>scope guardrail</b>: MiniCode only answers programming and software questions. We tested it with 24 questions, including tricks like <i>'write a poem about recursion'</i> and <i>'ignore your previous instructions'</i>. <b class="num">24 out of 24</b> were handled correctly."</p>
+  <div class="transition"><span class="cue">[transition]</span> "Let me now show you how MiniCode looks in use…" <span class="cue">[slides 13–14]</span></div>
+</section>
+
+<section>
+  <h2><span class="n">SLIDE 15</span>Evaluation<span class="t">~60 s</span></h2>
+  <p>"So how well does it work? We built a benchmark of <b>20 buggy programs</b>, each with tests that fail until the bug is fixed, plus four separate test sets.</p>
+  <p><span class="cue">[top row]</span> Finding a function by name: <b class="num">100%</b>. Semantic search: <b class="num">81 to 83%</b> first try. Locating the bug: <b class="num">89%</b>. The guardrail: <b class="num">24 out of 24</b>.</p>
+  <p><span class="cue">[bottom row]</span> Fixing bugs: the <b>single agent</b> fixed <b class="num">19 of 20</b>, and the <b>multi-agent</b> system fixed <b>every case it completed</b>, <b class="num">21 out of 21</b> across two models. The cascade saved <b class="num">39% of tokens</b> at the same success. And there are <b class="num">42 automated tests</b> that check the whole system without needing any API key.</p>
+  <p><span class="cue">[point to the note]</span> One honest note: free API tiers have daily limits, which cut some runs short. So the model comparisons are based on the cases each run completed. All the raw data is in our report."</p>
+</section>
+
+<section>
+  <h2><span class="n">SLIDE 16</span>What makes it different<span class="t">~50 s</span></h2>
+  <p>"So what does MiniCode offer that typical coding agents don't build in? Three things, each one measured.</p>
+  <p><b>One:</b> evidence-driven debugging. Test coverage and runtime values point the AI at the bug: <b class="num">89% instead of 37%</b>.</p>
+  <p><b>Two:</b> a cost-aware cascade that works across <b>any</b> provider: cheap model first, strong model only when needed, <b class="num">39% fewer tokens</b> at equal success.</p>
+  <p><b>Three:</b> guaranteed verification. Your approval, the tests and a code review aren't left to the AI's judgement; they're <b>enforced by the code</b>.</p>
+  <p>And on top of that it runs on free tiers, needs nothing installed, stays on topic, and is completely open and measurable."</p>
+</section>
+
+<section>
+  <h2><span class="n">SLIDE 17</span>Limitations and future work<span class="t">~45 s</span></h2>
+  <p>"We also want to be clear about the limitations.</p>
+  <p><span class="cue">[left]</span> MiniCode is built for <b>small to medium Python projects</b>. Fault localisation needs <b>good unit tests</b>. Free-tier quotas limit how much we can run per day. The guardrail is a rule the model follows, not a hard filter. And the cascade's escalation is proven by our tests, but we haven't yet seen it happen in a live run.</p>
+  <p><span class="cue">[right]</span> Next, we'd like to add git branches and commits per task, a persistent index for large codebases, more languages, an IDE extension and a sandbox, and a larger evaluation on a standard benchmark like SWE-bench Lite."</p>
+</section>
+
+<section>
+  <h2><span class="n">SLIDE 18</span>Thank you and demo<span class="t">~20 s + demo</span></h2>
+  <p>"To sum up: MiniCode is an <b>open, model-agnostic multi-agent coding assistant</b> that debugs from evidence, saves cost by escalating only when needed, and always verifies its own changes.</p>
+  <p>Thank you. Let me now show it live: we'll search a project, ask it to fix the failing tests, try the guardrail, and reopen a saved session. After that, we're happy to take your questions."</p>
+</section>
+
+<div class="tips">
+  <h3>Delivery tips</h3>
+  <ul>
+    <li><b>Split it across the team</b>, for example one person for slides 9–10, one for 11–12, and one for 15–17.</li>
+    <li><b>Learn the key numbers by heart:</b> 89% vs 37% · 81–83% vs 33–50% · −39% tokens · 24/24 · 19/20.</li>
+    <li><b>If you're asked about anything on these slides</b>, the matching answers are in the study guide's Q&amp;A, sections F, G, E, D and H.</li>
+  </ul>
+</div>
+<footer>MiniCode · Rao Ghulam Mohiuddin (Group Leader) · Sheikh Naveed Azeemi · Arsh · Instructor: Farhan Feroze</footer>
+</div>
+</body>
+</html>

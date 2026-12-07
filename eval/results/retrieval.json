@@ -1,0 +1,210 @@
+{
+  "backend": "ast",
+  "queries": 20,
+  "top1_accuracy": 1.0,
+  "top3_accuracy": 1.0,
+  "symbols_indexed": 25,
+  "rows": [
+    {
+      "query": "login",
+      "expected": "shop/auth.py::login",
+      "got": [
+        "shop/auth.py::login"
+      ],
+      "top1": true,
+      "top3": true,
+      "ms": 0.44
+    },
+    {
+      "query": "hash_password",
+      "expected": "shop/auth.py::hash_password",
+      "got": [
+        "shop/auth.py::hash_password"
+      ],
+      "top1": true,
+      "top3": true,
+      "ms": 0.41
+    },
+    {
+      "query": "UserStore",
+      "expected": "shop/auth.py::UserStore",
+      "got": [
+        "shop/auth.py::UserStore"
+      ],
+      "top1": true,
+      "top3": true,
+      "ms": 0.41
+    },
+    {
+      "query": "add_user",
+      "expected": "shop/auth.py::UserStore.add_user",
+      "got": [
+        "shop/auth.py::UserStore.add_user"
+      ],
+      "top1": true,
+      "top3": true,
+      "ms": 0.4
+    },
+    {
+      "query": "UserStore.get_hash",
+      "expected": "shop/auth.py::UserStore.get_hash",
+      "got": [
+        "shop/auth.py::UserStore.get_hash"
+      ],
+      "top1": true,
+      "top3": true,
+      "ms": 0.41
+    },
+    {
+      "query": "Cart",
+      "expected": "shop/cart.py::Cart",
+      "got": [
+        "shop/cart.py::Cart"
+      ],
+      "top1": true,
+      "top3": true,
+      "ms": 0.4
+    },
+    {
+      "query": "subtotal",
+      "expected": "shop/cart.py::Cart.subtotal",
+      "got": [
+        "shop/cart.py::Cart.subtotal"
+      ],
+      "top1": true,
+      "top3": true,
+      "ms": 0.4
+    },
+    {
+      "query": "total",
+      "expected": "shop/cart.py::Cart.total",
+      "got": [
+        "shop/cart.py::Cart.total"
+      ],
+      "top1": true,
+      "top3": true,
+      "ms": 0.4
+    },
+    {
+      "query": "remove",
+      "expected": "shop/cart.py::Cart.remove",
+      "got": [
+        "shop/cart.py::Cart.remove"
+      ],
+      "top1": true,
+      "top3": true,
+      "ms": 0.39
+    },
+    {
+      "query": "Item",
+      "expected": "shop/cart.py::Item",
+      "got": [
+        "shop/cart.py::Item"
+      ],
+      "top1": true,
+      "top3": true,
+      "ms": 0.41
+    },
+    {
+      "query": "calculate_tax",
+      "expected": "shop/orders.py::calculate_tax",
+      "got": [
+        "shop/orders.py::calculate_tax"
+      ],
+      "top1": true,
+      "top3": true,
+      "ms": 0.4
+    },
+    {
+      "query": "place_order",
+      "expected": "shop/orders.py::place_order",
+      "got": [
+        "shop/orders.py::place_order"
+      ],
+      "top1": true,
+      "top3": true,
+      "ms": 0.39
+    },
+    {
+      "query": "validate_email",
+      "expected": "shop/utils.py::validate_email",
+      "got": [
+        "shop/utils.py::validate_email"
+      ],
+      "top1": true,
+      "top3": true,
+      "ms": 0.39
+    },
+    {
+      "query": "slugify",
+      "expected": "shop/utils.py::slugify",
+      "got": [
+        "shop/utils.py::slugify"
+      ],
+      "top1": true,
+      "top3": true,
+      "ms": 0.4
+    },
+    {
+      "query": "paginate",
+      "expected": "shop/utils.py::paginate",
+      "got": [
+        "shop/utils.py::paginate"
+      ],
+      "top1": true,
+      "top3": true,
+      "ms": 0.41
+    },
+    {
+      "query": "placeorder",
+      "expected": "shop/orders.py::place_order",
+      "got": [
+        "shop/orders.py::place_order",
+        "tests/test_shop.py::TestShop.test_order"
+      ],
+      "top1": true,
+      "top3": true,
+      "ms": 0.65
+    },
+    {
+      "query": "validate_mail",
+      "expected": "shop/utils.py::validate_email",
+      "got": [
+        "shop/utils.py::validate_email"
+      ],
+      "top1": true,
+      "top3": true,
+      "ms": 0.62
+    },
+    {
+      "query": "calc_tax",
+      "expected": "shop/orders.py::calculate_tax",
+      "got": [
+        "shop/orders.py::calculate_tax"
+      ],
+      "top1": true,
+      "top3": true,
+      "ms": 0.76
+    },
+    {
+      "query": "Login",
+      "expected": "shop/auth.py::login",
+      "got": [
+        "shop/auth.py::login"
+      ],
+      "top1": true,
+      "top3": true,
+      "ms": 0.51
+    },
+    {
+      "query": "test_valid_login",
+      "expected": "tests/test_shop.py::TestAuth.test_valid_login",
+      "got": [
+        "tests/test_shop.py::TestAuth.test_valid_login"
+      ],
+      "top1": true,
+      "top3": true,
+      "ms": 0.41
+    }
+  ]
+}

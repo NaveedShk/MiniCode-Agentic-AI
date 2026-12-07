@@ -1,0 +1,6 @@
+{
+  "id": "09_wrong_operator",
+  "category": "logic",
+  "task": "The Celsius to Fahrenheit conversion is wrong. Fix it.",
+  "test_command": "python -m unittest discover -q"
+}

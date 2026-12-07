@@ -1,0 +1,6 @@
+{
+  "id": "07_integer_division",
+  "category": "logic",
+  "task": "average([1, 2]) should be 1.5. Fix it.",
+  "test_command": "python -m unittest discover -q"
+}

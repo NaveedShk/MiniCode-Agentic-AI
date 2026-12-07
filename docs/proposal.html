@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiniCode · Project Proposal (Updated)</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<nav class="nav">
+  <a class="brand" href="index.html"><span class="mark"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span>MiniCode</a>
+  <a class="link" href="presentation.html">Presentation</a>
+  <a class="link on" href="proposal.html">Proposal</a>
+  <a class="link" href="study-guide.html">Study guide &amp; Q&amp;A</a>
+  <span class="sp"></span>
+  <button class="iconbtn" id="themeBtn">Dark theme</button>
+</nav>
+
+<div class="wrap">
+<aside class="toc">
+  <div class="t">Contents</div>
+  <a href="#details">Course and team</a>
+  <a href="#problem">1. Problem statement</a>
+  <a href="#objectives">2. Objectives</a>
+  <a href="#scope">3. Scope</a>
+  <a href="#architecture">4. System architecture</a>
+  <a href="#agents">5. Agent roles</a>
+  <a href="#features">6. Key technical features</a>
+  <a href="#stack">7. Technology stack</a>
+  <a href="#evaluation">8. Evaluation and results</a>
+  <a href="#risks">9. Risks and mitigation</a>
+  <a href="#team">10. Team roles</a>
+  <a href="#outcomes">11. Outcomes and future work</a>
+</aside>
+
+<main>
+<header class="hero">
+  <div class="eyebrow">Project proposal · updated</div>
+  <h1>MiniCode</h1>
+  <p class="lead">A Multi-Agent Harness for Code Reading, Generation, Retrieval and Debugging</p>
+  <div class="meta"><span>Agentic AI · BAI-7A</span><span>Updated 30 November 2026</span></div>
+</header>
+
+<p>This updated proposal records what MiniCode became. <b>All core and add-on goals were delivered</b>, most stretch goals too, and seven features beyond the original plan were added, several of them measured in the evaluation.</p>
+
+<h2 id="details">Course and team</h2>
+<div class="tbl"><table>
+  <tr><td style="width:180px"><b>Course</b></td><td>Agentic AI</td></tr>
+  <tr><td><b>Section</b></td><td>BAI-7A</td></tr>
+  <tr><td><b>Instructor</b></td><td>Farhan Feroze</td></tr>
+  <tr><td><b>Semester</b></td><td>7th Semester, BS Artificial Intelligence</td></tr>
+</table></div>
+<div class="tbl"><table>
+  <tr><th>Name</th><th>Roll No.</th><th>Role</th></tr>
+  <tr><td>Rao Ghulam Mohiuddin</td><td>23K-0001</td><td>Group Leader</td></tr>
+  <tr><td>Sheikh Naveed Azeemi</td><td>23K-0003</td><td>Member</td></tr>
+  <tr><td>Arsh</td><td>23K-0078</td><td>Member</td></tr>
+</table></div>
+
+<h2 id="problem"><span class="num">1.</span>Problem statement</h2>
+<p>Developers spend much of their time reading unfamiliar code, locating the right function and debugging errors. General-purpose chatbots can explain code, but they cannot see a real project: the user must copy and paste files, and the chatbot cannot search the codebase, apply edits, or run tests to check that a fix works.</p>
+<p>Commercial coding agents solve this, but they are closed products tied to one vendor's paid models. They usually locate bugs by reading code and error messages rather than from evidence, and whether they test and review their own changes is left to the model.</p>
+<p>Students and small teams need a lightweight, open, <b>model-agnostic</b> coding agent that runs on free or low-cost models, verifies its own work, and shows how modern agentic AI systems are actually built.</p>
+
+<h2 id="objectives"><span class="num">2.</span>Objectives</h2>
+<p>All seven original objectives were delivered.</p>
+<div class="tbl"><table>
+  <tr><th>#</th><th>Objective</th><th>Status</th><th>How it was met</th></tr>
+  <tr><td>1</td><td>An agent that connects to a local codebase and reads and understands it</td><td><span class="pill ok">Delivered</span></td><td>Terminal chat <b>and</b> a web interface; the project is indexed when opened</td></tr>
+  <tr><td>2</td><td>Retrieve exactly the code the user asks for in natural language</td><td><span class="pill ok">Delivered</span></td><td>Code index (by name) + semantic search (by meaning)</td></tr>
+  <tr><td>3</td><td>Write new code and modify existing code on instruction</td><td><span class="pill ok">Delivered</span></td><td>Exact-match edits, each shown as a diff for approval, with undo</td></tr>
+  <tr><td>4</td><td>Detect, debug and fix errors by running code and tests</td><td><span class="pill ok">Delivered</span></td><td>Code-enforced test-and-retry loop + Debugger + fault localisation</td></tr>
+  <tr><td>5</td><td>A multi-agent system: orchestrator, retriever, coder, debugger, reviewer</td><td><span class="pill ok">Delivered</span></td><td>All five agents, plus a single-agent mode as the baseline</td></tr>
+  <tr><td>6</td><td>A model-agnostic harness, configured without code changes</td><td><span class="pill ok">Delivered</span></td><td>Groq, Gemini, OpenRouter, Ollama, Claude, OpenAI; automatic fallback</td></tr>
+  <tr><td>7</td><td>Evaluate on a benchmark and report measurable results</td><td><span class="pill ok">Delivered</span></td><td>20-bug benchmark + retrieval, semantic, fault-localisation and guardrail tests</td></tr>
+</table></div>
+
+<h2 id="scope"><span class="num">3.</span>Scope</h2>
+<p>Features were planned in three tiers so the core would ship first. All core and add-on features shipped. Two stretch features are partly done, and the work went beyond the plan in seven areas.</p>
+<div class="tbl"><table>
+  <tr><th>Tier</th><th>Features</th><th>Status</th><th>Notes</th></tr>
+  <tr><td>Core</td><td>Model-agnostic LLM layer; list, read, search, edit and write tools; Coder and Debugger agents; diff preview with approval; terminal chat</td><td><span class="pill ok">Delivered</span></td><td></td></tr>
+  <tr><td>Add-on</td><td>Retriever agent with a code index (functions and classes by name)</td><td><span class="pill ok">Delivered</span></td><td>Python's <code>ast</code> parser; tree-sitter is used if installed</td></tr>
+  <tr><td>Add-on</td><td>Reviewer agent; benchmark of buggy programs with a results report</td><td><span class="pill ok">Delivered</span></td><td></td></tr>
+  <tr><td>Stretch</td><td>Git integration (auto-branch, commit, undo)</td><td><span class="pill part">Partly delivered</span></td><td>Undo and session diff done; automatic git branches and commits not built</td></tr>
+  <tr><td>Stretch</td><td>Token and cost tracker</td><td><span class="pill part">Partly delivered</span></td><td>Tokens per agent and per model; prices in currency not added</td></tr>
+  <tr><td>Stretch</td><td>Per-agent model selection</td><td><span class="pill ok">Delivered</span></td><td><code>agent_models</code> setting, plus the model cascade</td></tr>
+  <tr><td>Stretch</td><td>Project memory file and context summarisation</td><td><span class="pill ok">Delivered</span></td><td><code>MINICODE.md</code> rules file; old tool output compacted when the context grows</td></tr>
+  <tr><td>Beyond plan</td><td>Semantic search · fault localisation · model cascade and fallback · scope guardrail · web interface with saved sessions · permission-based folder access · one-click launcher</td><td><span class="pill ok">Delivered</span></td><td>See section 6</td></tr>
+</table></div>
+<p><b>Still out of scope:</b> training or fine-tuning models, an IDE plugin, and languages other than Python (the code index and fault localisation are Python-specific; the agents can still read any text file).</p>
+
+<h2 id="architecture"><span class="num">4.</span>System architecture</h2>
+<p>MiniCode follows the <b>agent loop</b> pattern: a model receives a task and a list of tool descriptions, decides which tool to call, observes the result, and repeats until the task is done. On top of this loop an Orchestrator splits the request among specialised agents. All agents share one tool layer and reach models only through one model-agnostic interface.</p>
+<figure>
+<svg viewBox="0 0 760 632" role="img" aria-label="MiniCode architecture in layers">
+<defs><marker id="arA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-arrow"/></marker></defs>
+<text class="d-title" x="24" y="30">Your request flows down through the layers; the AI never touches files directly</text>
+<g class="d-line"><path d="M572 80H588" marker-end="url(#arA)"/><path d="M298 108V136" marker-end="url(#arA)"/><path d="M98.5 224V248" marker-end="url(#arA)"/><path d="M231.5 224V248" marker-end="url(#arA)"/><path d="M364.5 224V248" marker-end="url(#arA)"/><path d="M497.5 224V248" marker-end="url(#arA)"/><path d="M298 320V348" marker-end="url(#arA)"/><path d="M298 524V552" marker-end="url(#arA)"/><path d="M572 196H588" marker-start="url(#arA)" marker-end="url(#arA)"/></g>
+<rect class="d-box" x="24" y="52" width="548" height="56" rx="8"/><text class="d-name" x="36" y="76">Web page (browser) or terminal chat</text><text class="d-body" x="36" y="92">index.html + web.py, or cli.py · where you type, watch and approve</text>
+<rect class="d-box" x="588" y="52" width="148" height="56" rx="8"/><text class="d-name" x="600" y="76">Saved sessions</text><text class="d-body" x="600" y="92">~/.minicode</text>
+<rect class="d-cont" x="24" y="136" width="548" height="184" rx="8"/><text class="d-name" x="40" y="157">AI agents · agent.py</text>
+<rect class="d-main" x="40" y="168" width="516" height="56" rx="8"/><text class="d-name" x="52" y="192">Orchestrator</text><text class="d-body" x="52" y="208">reads your request, plans, hands out tasks, writes the summary</text>
+<rect class="d-box" x="40" y="248" width="117" height="56" rx="8"/><text class="d-name" x="52" y="272">Retriever</text><text class="d-body" x="52" y="288">finds code</text>
+<rect class="d-box" x="173" y="248" width="117" height="56" rx="8"/><text class="d-name" x="185" y="272">Coder</text><text class="d-body" x="185" y="288">writes code</text>
+<rect class="d-box" x="306" y="248" width="117" height="56" rx="8"/><text class="d-name" x="318" y="272">Debugger</text><text class="d-body" x="318" y="288">fixes bugs</text>
+<rect class="d-box" x="439" y="248" width="117" height="56" rx="8"/><text class="d-name" x="451" y="272">Reviewer</text><text class="d-body" x="451" y="288">checks diffs</text>
+<rect class="d-box" x="588" y="136" width="148" height="120" rx="8"/><text class="d-name" x="600" y="160">AI models</text><text class="d-body" x="600" y="176">llm.py</text><text class="d-body" x="600" y="192">the agents' brains:</text><text class="d-body" x="600" y="208">Groq, Gemini,</text><text class="d-body" x="600" y="224">Claude, Ollama</text><text class="d-body" x="600" y="240">+ fallback, cascade</text>
+<rect class="d-cont" x="24" y="348" width="548" height="176" rx="8"/><text class="d-name" x="40" y="369">Tools + safety · tools.py</text>
+<rect class="d-box" x="40" y="380" width="250" height="56" rx="8"/><text class="d-name" x="52" y="404">Code index</text><text class="d-body" x="52" y="420">index.py · find functions by name</text>
+<rect class="d-box" x="306" y="380" width="250" height="56" rx="8"/><text class="d-name" x="318" y="404">Semantic search</text><text class="d-body" x="318" y="420">semantic.py · find code by meaning</text>
+<rect class="d-box" x="40" y="452" width="250" height="56" rx="8"/><text class="d-name" x="52" y="476">Fault localisation</text><text class="d-body" x="52" y="492">faultloc.py · locate bugs via tests</text>
+<rect class="d-box" x="306" y="452" width="250" height="56" rx="8"/><text class="d-name" x="318" y="476">Files and commands</text><text class="d-body" x="318" y="492">read, edit, run, with approval</text>
+<rect class="d-box" x="24" y="552" width="548" height="56" rx="8"/><text class="d-name" x="36" y="576">Your project folder</text><text class="d-body" x="36" y="592">code, tests and MINICODE.md · changed only after you approve</text>
+</svg>
+<figcaption>Figure 1 · MiniCode's layers. Each layer talks only to the one below it.</figcaption>
+</figure>
+
+<h3>Example workflow</h3>
+<p><i>User: "Find the login function and fix the bug where empty passwords are accepted."</i></p>
+<figure>
+<svg viewBox="0 0 760 384" role="img" aria-label="How the agent team handles a change">
+<defs><marker id="arB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-arrow"/></marker></defs>
+<text class="d-title" x="24" y="30">Every change is approved by you, then tested; failures loop through the Debugger</text>
+<g class="d-line"><path d="M148 92H171" marker-end="url(#arB)"/><path d="M295 92H318" marker-end="url(#arB)"/><path d="M442 92H465" marker-end="url(#arB)"/><path d="M589 92H612" marker-end="url(#arB)"/><path d="M674 120V176" marker-end="url(#arB)"/><path d="M612 204H587" marker-end="url(#arB)"/><path d="M467 204H442" marker-end="url(#arB)"/><path d="M318 204H295" marker-end="url(#arB)"/><path d="M527 238V286" marker-end="url(#arB)"/><path d="M589 322H674V232" marker-end="url(#arB)"/></g>
+<rect class="d-box" x="24" y="64" width="124" height="56" rx="8"/><text class="d-name" x="36" y="88">Your request</text><text class="d-body" x="36" y="104">plain English</text>
+<rect class="d-box" x="171" y="64" width="124" height="56" rx="8"/><text class="d-name" x="183" y="88">Orchestrator</text><text class="d-body" x="183" y="104">plans the steps</text>
+<rect class="d-box" x="318" y="64" width="124" height="56" rx="8"/><text class="d-name" x="330" y="88">Retriever</text><text class="d-body" x="330" y="104">finds the code</text>
+<rect class="d-box" x="465" y="64" width="124" height="56" rx="8"/><text class="d-name" x="477" y="88">Coder</text><text class="d-body" x="477" y="104">proposes a diff</text>
+<rect class="d-main" x="612" y="64" width="124" height="56" rx="8"/><text class="d-name" x="624" y="88">You</text><text class="d-body" x="624" y="104">approve it</text>
+<rect class="d-box" x="612" y="176" width="124" height="56" rx="8"/><text class="d-name" x="624" y="200">Run the tests</text><text class="d-body" x="624" y="216">automatic</text>
+<polygon class="d-box" points="467,204 527,170 587,204 527,238"/><text class="d-name" x="527" y="208" text-anchor="middle" style="font-weight:400">Pass?</text>
+<rect class="d-box" x="318" y="176" width="124" height="56" rx="8"/><text class="d-name" x="330" y="200">Reviewer</text><text class="d-body" x="330" y="216">checks the diff</text>
+<rect class="d-box" x="171" y="176" width="124" height="56" rx="8"/><text class="d-name" x="183" y="200">Summary</text><text class="d-body" x="183" y="216">sent to you</text>
+<rect class="d-box" x="465" y="286" width="124" height="72" rx="8"/><text class="d-name" x="477" y="310">Debugger</text><text class="d-body" x="477" y="326">uses the report,</text><text class="d-body" x="477" y="342">fixes the cause</text>
+<text class="d-note" x="454" y="196" text-anchor="middle">yes</text><text class="d-note" x="535" y="266">no</text><text class="d-note" x="666" y="266" text-anchor="end">retry, max 3 rounds</text>
+</svg>
+<figcaption>Figure 2 · The multi-agent workflow. The test-and-retry loop is enforced by MiniCode's code, not left to the AI.</figcaption>
+</figure>
+<ol>
+  <li>The <b>Orchestrator</b> plans: locate, modify, verify, review. For a bug report it first runs <b>fault localisation</b>.</li>
+  <li>The <b>Retriever</b> returns the full <code>login()</code> function with its file path and line numbers.</li>
+  <li>The <b>Coder</b> proposes an edit; the user sees a diff and approves it.</li>
+  <li>MiniCode runs the project's tests. If one fails, the <b>Debugger</b> gets the failure and the fault report and fixes it (at most 3 rounds).</li>
+  <li>The <b>Reviewer</b> checks the final diff for side effects, then the Orchestrator reports a summary.</li>
+</ol>
+
+<h2 id="agents"><span class="num">5.</span>Agent roles</h2>
+<div class="tbl"><table>
+  <tr><th>Agent</th><th>Responsibility</th><th>Tools used</th></tr>
+  <tr><td><b>Orchestrator</b></td><td>Understands the request, plans, delegates, verifies, writes the summary; answers simple programming questions itself; applies the scope guardrail</td><td>ask_retriever, ask_coder, ask_debugger, verify_changes, locate_fault</td></tr>
+  <tr><td><b>Retriever</b></td><td>Finds the code the user asks about: files, functions, classes, usages. Returns only relevant snippets (read-only)</td><td>list_files, get_function, semantic_search, search_code, code_outline, read_file</td></tr>
+  <tr><td><b>Coder</b></td><td>Writes new code and edits existing code with exact-match replacement, so failed edits are detected instead of corrupting files</td><td>read_file, get_function, semantic_search, search_code, list_files, edit_file, write_file</td></tr>
+  <tr><td><b>Debugger</b></td><td>Runs tests, reads tracebacks and the fault report, fixes the root cause, re-runs until tests pass or the retry limit is reached</td><td>locate_fault, run_command, read_file, get_function, semantic_search, search_code, edit_file, list_files</td></tr>
+  <tr><td><b>Reviewer</b></td><td>Inspects the final diff and flags bugs, missed edge cases and unintended changes (read-only)</td><td>read_file, get_function, search_code</td></tr>
+  <tr><td><b>Single agent</b> (baseline)</td><td>One agent with every tool, used for comparison and for quick tasks</td><td>all 10 tools</td></tr>
+</table></div>
+
+<h2 id="features"><span class="num">6.</span>Key technical features</h2>
+<div class="cards">
+  <div class="card"><div class="kicker">Model layer</div><h4>Model-agnostic harness</h4><p>One interface for Groq, Gemini, OpenRouter, Ollama, Claude and OpenAI. The default <code>auto</code> uses every provider with a key, Groq first.</p></div>
+  <div class="card"><div class="kicker">Model layer</div><h4>Automatic fallback</h4><p>Moves to the next model or API key when a quota runs out, a model stops responding (25 s), or a key is revoked. The switch is shown live.</p></div>
+  <div class="card"><div class="kicker">Innovation</div><h4>Model cascade</h4><p>Starts on a cheap model and escalates the whole team to a strong one only on evidence: tests failed, the Reviewer rejected, or the cheap model errored.</p></div>
+  <div class="card"><div class="kicker">Innovation</div><h4>Fault localisation</h4><p>Runs each test with line coverage, ranks suspicious code with the Ochiai formula, and captures the actual variable values at the failure.</p></div>
+  <div class="card"><div class="kicker">Retrieval</div><h4>Code index + semantic search</h4><p>Functions by name (exact or fuzzy) from Python's own parser, and by meaning with embeddings plus BM25 keyword scoring.</p></div>
+  <div class="card"><div class="kicker">Interoperability</div><h4>MCP and A2A</h4><p>MCP server and client (tools, resources, prompts; stdio and HTTP). A2A server and client: agents as network services with Agent Cards and live streaming, remote edits approved by the caller, and a Security Reviewer that joins by discovery.</p></div>
+  <div class="card"><div class="kicker">Safety</div><h4>Approvals and boundaries</h4><p>Diff approval, exact-match edits that fail loudly, undo, project-folder boundary with per-folder permission, blocked credential and system folders, command policy, step limits.</p></div>
+  <div class="card"><div class="kicker">Scope</div><h4>Domain guardrail</h4><p>Answers only programming and software questions and politely declines everything else, without using tools.</p></div>
+  <div class="card"><div class="kicker">Product</div><h4>Web interface and sessions</h4><p>Live agent timeline, approval cards, file browser, instant search, usage statistics; conversations saved and resumable.</p></div>
+</div>
+
+<h2 id="stack"><span class="num">7.</span>Technology stack (as built)</h2>
+<div class="tbl"><table>
+  <tr><th>Component</th><th>Technology</th></tr>
+  <tr><td>Language</td><td>Python 3.11+ (standard library only, nothing to install)</td></tr>
+  <tr><td>LLM access</td><td><code>urllib</code> + the OpenAI-compatible API format (Groq, Gemini, OpenRouter, Ollama, OpenAI) and the Anthropic API</td></tr>
+  <tr><td>Models used</td><td>Groq: Qwen 3.8 27B, GPT-OSS 120B, GPT-OSS 20B · Google Gemini Flash family · Gemini embeddings</td></tr>
+  <tr><td>Code parsing</td><td>Python <code>ast</code> module; tree-sitter optional</td></tr>
+  <tr><td>Search</td><td>Code index, hybrid semantic search (embeddings + BM25), regex search (ripgrep if installed)</td></tr>
+  <tr><td>Execution and safety</td><td><code>subprocess</code> with timeouts, folder boundary, command allow/block lists, approvals</td></tr>
+  <tr><td>Fault localisation</td><td><code>sys.settrace</code> line coverage + Ochiai ranking</td></tr>
+  <tr><td>Interoperability</td><td>MCP (JSON-RPC 2.0 over stdio) and A2A (JSON-RPC 2.0 over HTTP, Agent Card), both on the standard library</td></tr>
+  <tr><td>Interfaces</td><td>Terminal chat; web UI on <code>http.server</code> + Server-Sent Events; single-file HTML/CSS/JS; <code>tkinter</code> folder picker</td></tr>
+  <tr><td>Testing and evaluation</td><td><code>unittest</code> (68 tests with scripted fake models), custom benchmark, JSON result logs, auto-generated report</td></tr>
+</table></div>
+
+<h2 id="evaluation"><span class="num">8.</span>Evaluation and results</h2>
+<p>The benchmark has <b>20 small Python programs</b>, each with one known bug (syntax errors, logic errors, wrong conditions, missing validation, crashes, multi-file bugs, an infinite loop) and unit tests that fail until it is fixed. Separate question sets test retrieval, semantic search, fault localisation and the guardrail.</p>
+<div class="tbl"><table>
+  <tr><th>Metric</th><th>How it is measured</th><th>Result</th></tr>
+  <tr><td>Retrieval accuracy</td><td>"Find function X" queries returning the right function first</td><td><b>20/20 (100%)</b></td></tr>
+  <tr><td>Semantic search</td><td>Questions describing what code does, without its name (28 queries, 2 codebases)</td><td><b>81–83%</b> right first (keywords alone: 33–50%)</td></tr>
+  <tr><td>Fault localisation</td><td>Is the buggy function ranked first? (19 bugs)</td><td><b>89%</b> (error message alone: 37%)</td></tr>
+  <tr><td>Scope guardrail</td><td>12 software questions answered, 12 off-topic declined</td><td><b>24/24</b></td></tr>
+  <tr><td>Bug-fix success, single agent</td><td>Tests pass after the agent finishes (GPT-OSS 20B)</td><td><b>19/20</b>, about 10 model calls per bug</td></tr>
+  <tr><td>Bug-fix success, multi-agent</td><td>Same, multi-agent (Qwen 27B; GPT-OSS 120B)</td><td><b>13/13</b> and <b>8/8</b>, about 13–31 calls per bug</td></tr>
+  <tr><td>Edit success</td><td>Edits applied correctly on the first attempt</td><td>79–100% depending on the model</td></tr>
+  <tr><td>Cost (ablation)</td><td>Model cascade vs strong model only, same 8 bugs</td><td>Same success; <b>−52% calls, −39% tokens, −43% time</b></td></tr>
+</table></div>
+<p class="muted small">Some benchmark runs were cut short by free-tier daily limits, so the model comparisons use the cases each run completed. Full numbers: <code>eval/results/REPORT.md</code>.</p>
+
+<h2 id="risks"><span class="num">9.</span>Risks and mitigation</h2>
+<div class="tbl"><table>
+  <tr><th>Risk</th><th>What happened</th><th>Mitigation built</th></tr>
+  <tr><td>Free-tier rate limits</td><td>Gemini allowed about 20 requests per model per day; Groq quotas ran out during benchmark runs</td><td>Automatic fallback across models and keys, support for several keys, resumable benchmark runs</td></tr>
+  <tr><td>Weaker models fail at complex tasks</td><td>Some models produced malformed tool calls</td><td>Automatic retry of malformed calls; cascade to a stronger model</td></tr>
+  <tr><td>Models hanging</td><td>Some free models stopped responding for minutes</td><td>25-second failover; hanging models skipped for the session; switch shown in the UI</td></tr>
+  <tr><td>Wrong or destructive edits</td><td>None reached files without approval</td><td>Exact-match edits, diff approval, undo, tests as verification, Reviewer</td></tr>
+  <tr><td>Stale code after edits</td><td>A same-size edit within one second made Python run the old cached code</td><td>Cached bytecode is deleted on every edit; commands run without writing caches</td></tr>
+  <tr><td>Agents looping or wasting tokens</td><td>Not a problem in our runs</td><td>Hard step and retry limits, Stop button, context compaction</td></tr>
+  <tr><td>Unsafe command execution</td><td>Not observed</td><td>Allow and block lists, timeouts, approval for unknown commands, folder boundary</td></tr>
+  <tr><td>Off-topic use</td><td>Models answered anything by default</td><td>Scope guardrail (24/24 in testing)</td></tr>
+</table></div>
+
+<h2 id="team"><span class="num">10.</span>Team roles and responsibilities</h2>
+<div class="tbl"><table>
+  <tr><th>Member</th><th>Roll No.</th><th>Primary responsibilities</th></tr>
+  <tr><td>Rao Ghulam Mohiuddin (Group Leader)</td><td>23K-0001</td><td>Overall coordination, tool layer (read, search, edit, write), code index, Retriever and Coder agents</td></tr>
+  <tr><td>Sheikh Naveed Azeemi</td><td>23K-0003</td><td>Agent loop, Orchestrator and multi-agent design, integration, final report and presentation</td></tr>
+  <tr><td>Arsh</td><td>23K-0078</td><td>Model-agnostic LLM layer, Debugger and Reviewer agents, safety layer, evaluation benchmark and results</td></tr>
+</table></div>
+<p class="muted small">All members took part in testing, documentation and code review.</p>
+
+<h2 id="outcomes"><span class="num">11.</span>Outcomes, limitations and future work</h2>
+<h3>Outcomes</h3>
+<ul>
+  <li>A working coding agent, with a terminal and a web interface, that reads, retrieves, writes, debugs and fixes code in a real codebase.</li>
+  <li>A reusable, model-agnostic multi-agent framework that runs on free models, with fallback and a cost-saving cascade.</li>
+  <li>A benchmark and an evaluation report showing how well the system performs and how design choices affect cost and accuracy.</li>
+  <li>Two practice projects with planted bugs and a testing guide, for demonstrations.</li>
+</ul>
+<h3>Limitations</h3>
+<ul>
+  <li>Targets small to medium Python codebases; on very large repositories indexing and search become slow.</li>
+  <li>Fault localisation needs unit tests, and works best when tests are small and focused.</li>
+  <li>Free-tier quotas limit how many tasks can run per day.</li>
+  <li>The guardrail is an instruction the model follows, not a hard filter.</li>
+</ul>
+<h3>Future work</h3>
+<ul>
+  <li>Git integration (automatic branches and commits), and cost tracking in currency.</li>
+  <li>Persistent, incremental indexing for large repositories; support for more languages through tree-sitter.</li>
+  <li>A larger evaluation on multi-file projects and standard benchmarks (for example SWE-bench Lite).</li>
+  <li>An IDE extension and a Docker sandbox for running commands.</li>
+</ul>
+</main>
+</div>
+<footer>MiniCode · BAI-7A Agentic AI · <a href="index.html">Documentation home</a></footer>
+</body>
+</html>

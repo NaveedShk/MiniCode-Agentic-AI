@@ -1,0 +1,7 @@
+{
+  "model": "auto",
+  "agent_models": {},
+  "max_steps": 25,
+  "max_debug_rounds": 3,
+  "review": true
+}

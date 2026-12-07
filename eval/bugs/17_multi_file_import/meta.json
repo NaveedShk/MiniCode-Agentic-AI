@@ -1,0 +1,6 @@
+{
+  "id": "17_multi_file_import",
+  "category": "multi-file",
+  "task": "process() does not work. Fix the bug.",
+  "test_command": "python -m unittest discover -q"
+}

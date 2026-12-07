@@ -1,0 +1,6 @@
+{
+  "id": "01_syntax_colon",
+  "category": "syntax",
+  "task": "The program crashes when imported. Fix it.",
+  "test_command": "python -m unittest discover -q"
+}

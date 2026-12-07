@@ -1,0 +1,474 @@
+{
+  "summary": {
+    "bug cases": {
+      "n": 19,
+      "traceback_top1": 7,
+      "sbfl_top1": 15,
+      "sbfl_top3": 17,
+      "combined_top1": 17,
+      "combined_top3": 19
+    },
+    "mutations (project tests)": {
+      "n": 8,
+      "traceback_top1": 0,
+      "sbfl_top1": 1,
+      "sbfl_top3": 3,
+      "combined_top1": 1,
+      "combined_top3": 3
+    },
+    "mutations + unit tests": {
+      "n": 8,
+      "traceback_top1": 0,
+      "sbfl_top1": 3,
+      "sbfl_top3": 6,
+      "combined_top1": 3,
+      "combined_top3": 6
+    }
+  },
+  "rows": [
+    {
+      "set": "bug cases",
+      "case": "01_syntax_colon",
+      "truth": "<module>",
+      "traceback": "<module>",
+      "traceback_ok": true,
+      "sbfl_rank": null,
+      "combined_rank": 1,
+      "sbfl_top": []
+    },
+    {
+      "set": "bug cases",
+      "case": "02_name_error",
+      "truth": "greet",
+      "traceback": "greet",
+      "traceback_ok": true,
+      "sbfl_rank": 1,
+      "combined_rank": 1,
+      "sbfl_top": [
+        "greet(1.0)"
+      ]
+    },
+    {
+      "set": "bug cases",
+      "case": "03_off_by_one_range",
+      "truth": "sum_to",
+      "traceback": null,
+      "traceback_ok": false,
+      "sbfl_rank": 1,
+      "combined_rank": 1,
+      "sbfl_top": [
+        "sum_to(1.0)"
+      ]
+    },
+    {
+      "set": "bug cases",
+      "case": "04_wrong_comparison",
+      "truth": "is_passing",
+      "traceback": null,
+      "traceback_ok": false,
+      "sbfl_rank": 1,
+      "combined_rank": 1,
+      "sbfl_top": [
+        "is_passing(0.707)"
+      ]
+    },
+    {
+      "set": "bug cases",
+      "case": "05_missing_validation",
+      "truth": "withdraw",
+      "traceback": null,
+      "traceback_ok": false,
+      "sbfl_rank": 2,
+      "combined_rank": 2,
+      "sbfl_top": [
+        "Account.__init__(0.816)",
+        "Account.withdraw(0.816)"
+      ]
+    },
+    {
+      "set": "bug cases",
+      "case": "06_mutable_default",
+      "truth": "add_task",
+      "traceback": null,
+      "traceback_ok": false,
+      "sbfl_rank": 1,
+      "combined_rank": 1,
+      "sbfl_top": [
+        "add_task(1.0)"
+      ]
+    },
+    {
+      "set": "bug cases",
+      "case": "07_integer_division",
+      "truth": "average",
+      "traceback": null,
+      "traceback_ok": false,
+      "sbfl_rank": 1,
+      "combined_rank": 1,
+      "sbfl_top": [
+        "average(1.0)"
+      ]
+    },
+    {
+      "set": "bug cases",
+      "case": "08_zero_division",
+      "truth": "percent",
+      "traceback": "percent",
+      "traceback_ok": true,
+      "sbfl_rank": 1,
+      "combined_rank": 1,
+      "sbfl_top": [
+        "percent(0.707)"
+      ]
+    },
+    {
+      "set": "bug cases",
+      "case": "09_wrong_operator",
+      "truth": "c_to_f",
+      "traceback": null,
+      "traceback_ok": false,
+      "sbfl_rank": 1,
+      "combined_rank": 1,
+      "sbfl_top": [
+        "c_to_f(1.0)"
+      ]
+    },
+    {
+      "set": "bug cases",
+      "case": "10_string_reverse",
+      "truth": "is_palindrome",
+      "traceback": null,
+      "traceback_ok": false,
+      "sbfl_rank": 1,
+      "combined_rank": 1,
+      "sbfl_top": [
+        "is_palindrome(0.707)"
+      ]
+    },
+    {
+      "set": "bug cases",
+      "case": "11_dict_key_error",
+      "truth": "count_words",
+      "traceback": "count_words",
+      "traceback_ok": true,
+      "sbfl_rank": 1,
+      "combined_rank": 1,
+      "sbfl_top": [
+        "count_words(1.0)"
+      ]
+    },
+    {
+      "set": "bug cases",
+      "case": "12_binary_search",
+      "truth": "binary_search",
+      "traceback": null,
+      "traceback_ok": false,
+      "sbfl_rank": 1,
+      "combined_rank": 1,
+      "sbfl_top": [
+        "binary_search(0.816)"
+      ]
+    },
+    {
+      "set": "bug cases",
+      "case": "13_fizzbuzz_order",
+      "truth": "fizzbuzz",
+      "traceback": null,
+      "traceback_ok": false,
+      "sbfl_rank": 1,
+      "combined_rank": 1,
+      "sbfl_top": [
+        "fizzbuzz(1.0)"
+      ]
+    },
+    {
+      "set": "bug cases",
+      "case": "14_email_validation",
+      "truth": "register",
+      "traceback": null,
+      "traceback_ok": false,
+      "sbfl_rank": 1,
+      "combined_rank": 1,
+      "sbfl_top": [
+        "register(0.816)"
+      ]
+    },
+    {
+      "set": "bug cases",
+      "case": "15_type_error_concat",
+      "truth": "summary",
+      "traceback": "summary",
+      "traceback_ok": true,
+      "sbfl_rank": 1,
+      "combined_rank": 1,
+      "sbfl_top": [
+        "summary(1.0)"
+      ]
+    },
+    {
+      "set": "bug cases",
+      "case": "16_shallow_copy",
+      "truth": "make_grid",
+      "traceback": null,
+      "traceback_ok": false,
+      "sbfl_rank": 1,
+      "combined_rank": 1,
+      "sbfl_top": [
+        "make_grid(1.0)"
+      ]
+    },
+    {
+      "set": "bug cases",
+      "case": "17_multi_file_import",
+      "truth": "<module>",
+      "traceback": "<module>",
+      "traceback_ok": true,
+      "sbfl_rank": null,
+      "combined_rank": 1,
+      "sbfl_top": []
+    },
+    {
+      "set": "bug cases",
+      "case": "18_multi_file_logic",
+      "truth": "apply_discount",
+      "traceback": null,
+      "traceback_ok": false,
+      "sbfl_rank": 2,
+      "combined_rank": 2,
+      "sbfl_top": [
+        "checkout(0.707)",
+        "apply_discount(0.707)"
+      ]
+    },
+    {
+      "set": "bug cases",
+      "case": "19_infinite_loop_guard",
+      "truth": "collatz_steps",
+      "traceback": "collatz_steps",
+      "traceback_ok": true,
+      "sbfl_rank": 1,
+      "combined_rank": 1,
+      "sbfl_top": [
+        "collatz_steps(0.707)"
+      ]
+    },
+    {
+      "set": "mutations (project tests)",
+      "case": "add_user",
+      "truth": "add_user",
+      "traceback": null,
+      "traceback_ok": false,
+      "sbfl_rank": 5,
+      "combined_rank": 5,
+      "sbfl_top": [
+        "hash_password(0.577)",
+        "UserStore.__init__(0.577)",
+        "UserStore.add_user(0.577)"
+      ]
+    },
+    {
+      "set": "mutations (project tests)",
+      "case": "get_hash",
+      "truth": "get_hash",
+      "traceback": null,
+      "traceback_ok": false,
+      "sbfl_rank": 5,
+      "combined_rank": 5,
+      "sbfl_top": [
+        "hash_password(0.577)",
+        "UserStore.__init__(0.577)",
+        "UserStore.add_user(0.577)"
+      ]
+    },
+    {
+      "set": "mutations (project tests)",
+      "case": "subtotal",
+      "truth": "subtotal",
+      "traceback": null,
+      "traceback_ok": false,
+      "sbfl_rank": 5,
+      "combined_rank": 5,
+      "sbfl_top": [
+        "Cart.add(1.0)",
+        "Cart.subtotal(1.0)",
+        "Cart.total(1.0)"
+      ]
+    },
+    {
+      "set": "mutations (project tests)",
+      "case": "calculate_tax",
+      "truth": "calculate_tax",
+      "traceback": null,
+      "traceback_ok": false,
+      "sbfl_rank": 5,
+      "combined_rank": 5,
+      "sbfl_top": [
+        "Cart.add(1.0)",
+        "Cart.subtotal(1.0)",
+        "Cart.total(1.0)"
+      ]
+    },
+    {
+      "set": "mutations (project tests)",
+      "case": "place_order",
+      "truth": "place_order",
+      "traceback": null,
+      "traceback_ok": false,
+      "sbfl_rank": 5,
+      "combined_rank": 5,
+      "sbfl_top": [
+        "Cart.add(1.0)",
+        "Cart.subtotal(1.0)",
+        "Cart.total(1.0)"
+      ]
+    },
+    {
+      "set": "mutations (project tests)",
+      "case": "validate_email",
+      "truth": "validate_email",
+      "traceback": null,
+      "traceback_ok": false,
+      "sbfl_rank": 1,
+      "combined_rank": 1,
+      "sbfl_top": [
+        "validate_email(1.0)"
+      ]
+    },
+    {
+      "set": "mutations (project tests)",
+      "case": "slugify",
+      "truth": "slugify",
+      "traceback": null,
+      "traceback_ok": false,
+      "sbfl_rank": 2,
+      "combined_rank": 2,
+      "sbfl_top": [
+        "validate_email(1.0)",
+        "slugify(1.0)"
+      ]
+    },
+    {
+      "set": "mutations (project tests)",
+      "case": "paginate",
+      "truth": "paginate",
+      "traceback": null,
+      "traceback_ok": false,
+      "sbfl_rank": 3,
+      "combined_rank": 3,
+      "sbfl_top": [
+        "validate_email(1.0)",
+        "slugify(1.0)",
+        "paginate(1.0)"
+      ]
+    },
+    {
+      "set": "mutations + unit tests",
+      "case": "add_user",
+      "truth": "add_user",
+      "traceback": null,
+      "traceback_ok": false,
+      "sbfl_rank": 4,
+      "combined_rank": 4,
+      "sbfl_top": [
+        "hash_password(0.707)",
+        "UserStore.__init__(0.707)",
+        "UserStore.add_user(0.707)"
+      ]
+    },
+    {
+      "set": "mutations + unit tests",
+      "case": "get_hash",
+      "truth": "get_hash",
+      "traceback": null,
+      "traceback_ok": false,
+      "sbfl_rank": 4,
+      "combined_rank": 4,
+      "sbfl_top": [
+        "hash_password(0.707)",
+        "UserStore.__init__(0.707)",
+        "UserStore.add_user(0.707)"
+      ]
+    },
+    {
+      "set": "mutations + unit tests",
+      "case": "subtotal",
+      "truth": "subtotal",
+      "traceback": null,
+      "traceback_ok": false,
+      "sbfl_rank": 2,
+      "combined_rank": 2,
+      "sbfl_top": [
+        "Cart.add(1.0)",
+        "Cart.subtotal(1.0)",
+        "Cart.total(0.707)"
+      ]
+    },
+    {
+      "set": "mutations + unit tests",
+      "case": "calculate_tax",
+      "truth": "calculate_tax",
+      "traceback": null,
+      "traceback_ok": false,
+      "sbfl_rank": 1,
+      "combined_rank": 1,
+      "sbfl_top": [
+        "calculate_tax(1.0)",
+        "Cart.total(0.707)",
+        "place_order(0.707)"
+      ]
+    },
+    {
+      "set": "mutations + unit tests",
+      "case": "place_order",
+      "truth": "place_order",
+      "traceback": null,
+      "traceback_ok": false,
+      "sbfl_rank": 2,
+      "combined_rank": 2,
+      "sbfl_top": [
+        "Cart.total(1.0)",
+        "place_order(1.0)",
+        "Cart.add(0.707)"
+      ]
+    },
+    {
+      "set": "mutations + unit tests",
+      "case": "validate_email",
+      "truth": "validate_email",
+      "traceback": null,
+      "traceback_ok": false,
+      "sbfl_rank": 1,
+      "combined_rank": 1,
+      "sbfl_top": [
+        "validate_email(1.0)"
+      ]
+    },
+    {
+      "set": "mutations + unit tests",
+      "case": "slugify",
+      "truth": "slugify",
+      "traceback": null,
+      "traceback_ok": false,
+      "sbfl_rank": 2,
+      "combined_rank": 2,
+      "sbfl_top": [
+        "validate_email(0.707)",
+        "slugify(0.707)"
+      ]
+    },
+    {
+      "set": "mutations + unit tests",
+      "case": "paginate",
+      "truth": "paginate",
+      "traceback": null,
+      "traceback_ok": false,
+      "sbfl_rank": 1,
+      "combined_rank": 1,
+      "sbfl_top": [
+        "paginate(1.0)",
+        "validate_email(0.5)",
+        "slugify(0.5)"
+      ]
+    }
+  ]
+}

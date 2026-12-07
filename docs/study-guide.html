@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiniCode · Study Guide &amp; Evaluation Q&amp;A</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<nav class="nav">
+  <a class="brand" href="index.html"><span class="mark"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span>MiniCode</a>
+  <a class="link" href="presentation.html">Presentation</a>
+  <a class="link" href="proposal.html">Proposal</a>
+  <a class="link on" href="study-guide.html">Study guide &amp; Q&amp;A</a>
+  <span class="sp"></span>
+  <button class="iconbtn" id="themeBtn">Dark theme</button>
+</nav>
+
+<div class="wrap">
+<aside class="toc">
+  <div class="t">Study guide</div>
+  <a href="#one-minute">MiniCode in one minute</a>
+  <a href="#how">How it works</a>
+  <a href="#loop">The agentic workflow</a>
+  <a href="#single-multi">Single vs multi-agent</a>
+  <a href="#parts">The parts</a>
+  <a href="#usp">USP</a>
+  <a href="#different">How it differs</a>
+  <a href="#protocols">MCP and A2A</a>
+  <a href="#limits">Limitations</a>
+  <a href="#numbers">Numbers to remember</a>
+  <a href="#qa">Evaluation Q&amp;A</a>
+  <a href="#demo">5-minute demo script</a>
+</aside>
+
+<main>
+<header class="hero">
+  <div class="eyebrow">Study guide</div>
+  <h1>Understanding MiniCode</h1>
+  <p class="lead">What the project is, how it works, what makes it different, where its limits are, and answers to the questions most likely to come up during evaluation.</p>
+</header>
+
+<!-- ============================================================ -->
+<h2 id="one-minute">MiniCode in one minute</h2>
+<p><b>MiniCode is an AI coding assistant that runs on your own computer and works directly on a folder of code.</b> You ask in plain English ("find the login function", "why do the tests fail?", "add input validation") and a team of AI agents searches the code, makes changes, runs the tests and reports back. Every change is shown as a diff and only applied when you approve it.</p>
+<div class="cards">
+  <div class="card"><div class="kicker">What</div><h4>A multi-agent coding assistant</h4><p>An Orchestrator plans; a Retriever, Coder, Debugger and Reviewer do the work.</p></div>
+  <div class="card"><div class="kicker">How</div><h4>Agents that use tools</h4><p>AI models decide; MiniCode's tools read, search, edit and run, with safety checks.</p></div>
+  <div class="card"><div class="kicker">Why it matters</div><h4>Open, free and verified</h4><p>Any model, free tiers, Python standard library only, and every change tested and reviewed.</p></div>
+</div>
+<div class="callout"><b>The one-sentence pitch</b>MiniCode is an open, model-agnostic multi-agent coding assistant that debugs from evidence rather than guesswork, saves cost by escalating from cheap to strong models only when needed, and always verifies its own changes, with every claim measured.</div>
+
+<!-- ============================================================ -->
+<h2 id="how">How it works, step by step</h2>
+<ol>
+  <li><b>You type a request</b> in the web page (or terminal). It goes to MiniCode's local server on <code>127.0.0.1</code>; nothing is exposed to the internet except the AI model calls.</li>
+  <li><b>The Orchestrator receives it</b> with its instructions, the scope rule, the project's <code>MINICODE.md</code> rules and the earlier conversation.</li>
+  <li><b>It decides:</b> answer directly (general programming question), decline (off-topic), or plan the work.</li>
+  <li><b>It delegates:</b> the Retriever finds the code; the Coder proposes a change, shown to you as a diff; for failing tests it first runs fault localisation.</li>
+  <li><b>Verification runs automatically:</b> tests are executed; failures go to the Debugger (max 3 rounds); then the Reviewer checks the diff.</li>
+  <li><b>The Orchestrator summarises</b> what was found or changed and the test result, with time, model calls and tokens shown.</li>
+  <li><b>The session is saved</b> so it can be reopened and continued later.</li>
+</ol>
+<figure>
+<svg viewBox="0 0 760 384" role="img" aria-label="How the agent team handles a change">
+<defs><marker id="gB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-arrow"/></marker></defs>
+<text class="d-title" x="24" y="30">Every change is approved by you, then tested; failures loop through the Debugger</text>
+<g class="d-line"><path d="M148 92H171" marker-end="url(#gB)"/><path d="M295 92H318" marker-end="url(#gB)"/><path d="M442 92H465" marker-end="url(#gB)"/><path d="M589 92H612" marker-end="url(#gB)"/><path d="M674 120V176" marker-end="url(#gB)"/><path d="M612 204H587" marker-end="url(#gB)"/><path d="M467 204H442" marker-end="url(#gB)"/><path d="M318 204H295" marker-end="url(#gB)"/><path d="M527 238V286" marker-end="url(#gB)"/><path d="M589 322H674V232" marker-end="url(#gB)"/></g>
+<rect class="d-box" x="24" y="64" width="124" height="56" rx="8"/><text class="d-name" x="36" y="88">Your request</text><text class="d-body" x="36" y="104">plain English</text>
+<rect class="d-box" x="171" y="64" width="124" height="56" rx="8"/><text class="d-name" x="183" y="88">Orchestrator</text><text class="d-body" x="183" y="104">plans the steps</text>
+<rect class="d-box" x="318" y="64" width="124" height="56" rx="8"/><text class="d-name" x="330" y="88">Retriever</text><text class="d-body" x="330" y="104">finds the code</text>
+<rect class="d-box" x="465" y="64" width="124" height="56" rx="8"/><text class="d-name" x="477" y="88">Coder</text><text class="d-body" x="477" y="104">proposes a diff</text>
+<rect class="d-main" x="612" y="64" width="124" height="56" rx="8"/><text class="d-name" x="624" y="88">You</text><text class="d-body" x="624" y="104">approve it</text>
+<rect class="d-box" x="612" y="176" width="124" height="56" rx="8"/><text class="d-name" x="624" y="200">Run the tests</text><text class="d-body" x="624" y="216">automatic</text>
+<polygon class="d-box" points="467,204 527,170 587,204 527,238"/><text class="d-name" x="527" y="208" text-anchor="middle" style="font-weight:400">Pass?</text>
+<rect class="d-box" x="318" y="176" width="124" height="56" rx="8"/><text class="d-name" x="330" y="200">Reviewer</text><text class="d-body" x="330" y="216">checks the diff</text>
+<rect class="d-box" x="171" y="176" width="124" height="56" rx="8"/><text class="d-name" x="183" y="200">Summary</text><text class="d-body" x="183" y="216">sent to you</text>
+<rect class="d-box" x="465" y="286" width="124" height="72" rx="8"/><text class="d-name" x="477" y="310">Debugger</text><text class="d-body" x="477" y="326">uses the report,</text><text class="d-body" x="477" y="342">fixes the cause</text>
+<text class="d-note" x="454" y="196" text-anchor="middle">yes</text><text class="d-note" x="535" y="266">no</text><text class="d-note" x="666" y="266" text-anchor="end">retry, max 3 rounds</text>
+</svg>
+<figcaption>The multi-agent workflow for a bug fix.</figcaption>
+</figure>
+
+<!-- ============================================================ -->
+<h2 id="loop">The agentic workflow (the agent loop)</h2>
+<p><b>Every agent in MiniCode is the same loop</b> (<code>AgentLoop</code> in <code>minicode/agent.py</code>) with different instructions and tools. "Agentic" means the AI decides its own next step, uses tools to act, looks at the results, and keeps going until the job is done, instead of answering once.</p>
+<figure>
+<svg viewBox="0 0 760 300" role="img" aria-label="The agent loop">
+<defs><marker id="gL" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-arrow"/></marker></defs>
+<text class="d-title" x="24" y="30">The agent loop: think, use a tool, look at the result, repeat</text>
+<g class="d-line"><path d="M154 138H196" marker-end="url(#gL)"/><path d="M386 138H418" marker-end="url(#gL)"/><path d="M542 138H600" marker-end="url(#gL)"/><path d="M480 174V220" marker-end="url(#gL)"/><path d="M395 248H386" marker-end="url(#gL)"/><path d="M291 220V166" marker-end="url(#gL)"/></g>
+<rect class="d-box" x="24" y="110" width="130" height="56" rx="8"/><text class="d-name" x="36" y="134">Task</text><text class="d-body" x="36" y="150">request or sub-task</text>
+<rect class="d-main" x="196" y="110" width="190" height="56" rx="8"/><text class="d-name" x="208" y="134">Model decides</text><text class="d-body" x="208" y="150">reads history + tool list</text>
+<polygon class="d-box" points="418,138 480,102 542,138 480,174"/><text class="d-name" x="480" y="142" text-anchor="middle" style="font-weight:400">Tool call?</text>
+<rect class="d-box" x="600" y="110" width="136" height="56" rx="8"/><text class="d-name" x="612" y="134">Final answer</text><text class="d-body" x="612" y="150">the loop ends</text>
+<rect class="d-box" x="395" y="220" width="170" height="56" rx="8"/><text class="d-name" x="407" y="244">Run the tool</text><text class="d-body" x="407" y="260">safety checks, approval</text>
+<rect class="d-box" x="196" y="220" width="190" height="56" rx="8"/><text class="d-name" x="208" y="244">Result added</text><text class="d-body" x="208" y="260">to the conversation</text>
+<text class="d-note" x="571" y="130" text-anchor="middle">no</text><text class="d-note" x="490" y="202">yes</text><text class="d-note" x="283" y="196" text-anchor="end">repeat (step limit)</text>
+</svg>
+<figcaption>One agent's loop. In multi-agent mode, the Orchestrator's "tools" are the other agents.</figcaption>
+</figure>
+<p>In code, one step of the loop is:</p>
+<pre><code>messages = [system instructions, task]
+for step in range(max_steps):                 # 25 for specialists, 15 for the Orchestrator
+    reply = model.chat(messages, tool_descriptions)
+    if reply has no tool calls:
+        return reply.text                     # done: the final answer
+    for call in reply.tool_calls:
+        result = run_tool(call.name, call.args)   # safety checks + approval inside
+        messages.append(tool result, max 12,000 characters)
+return "stopped: step limit reached"</code></pre>
+<ul>
+  <li><b>Tool calling:</b> each tool is described to the model as JSON (name, description, parameters). The model replies with a structured "call this tool with these arguments", and MiniCode runs it.</li>
+  <li><b>Tools never crash:</b> errors come back to the model as text ("old_string not found…") so it can correct itself.</li>
+  <li><b>Context management:</b> long tool outputs are truncated, and older ones are shortened once the conversation passes 120,000 characters.</li>
+  <li><b>Multi-agent = loops inside a loop:</b> the Orchestrator's tools <code>ask_retriever</code>, <code>ask_coder</code> and <code>ask_debugger</code> each start a <b>new specialist loop</b> with a fresh, short context. <code>verify_changes</code> runs the test-and-retry loop in code.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="single-multi">Single agent vs multi-agent</h2>
+<p><b>Same tools, same models, same safety rules. What differs is how the work is organised.</b></p>
+<div class="tbl"><table>
+  <tr><th></th><th>Single agent</th><th>Multi-agent (default)</th></tr>
+  <tr><td><b>Structure</b></td><td>One agent does everything</td><td>Orchestrator + Retriever, Coder, Debugger, Reviewer</td></tr>
+  <tr><td><b>Tools per agent</b></td><td>All 10 tools</td><td>Only what each role needs; Retriever and Reviewer are read-only; the Orchestrator never edits</td></tr>
+  <tr><td><b>Context</b></td><td>One long conversation that keeps growing</td><td>Each specialist starts fresh with only its sub-task, so contexts stay small and focused</td></tr>
+  <tr><td><b>Planning</b></td><td>Implicit, inside one model's reasoning</td><td>Explicit: the Orchestrator plans and delegates step by step</td></tr>
+  <tr><td><b>Testing after a change</b></td><td>Only if the model decides to</td><td><b>Always</b>, enforced by code (<code>verify_changes</code>)</td></tr>
+  <tr><td><b>Fault localisation</b></td><td>Available as a tool</td><td>Run first for bug reports, and attached automatically when tests fail</td></tr>
+  <tr><td><b>Code review</b></td><td>None</td><td>Reviewer checks every final diff</td></tr>
+  <tr><td><b>Cost and speed</b></td><td>About 10 model calls per bug, faster</td><td>About 13–31 calls per bug, slower</td></tr>
+  <tr><td><b>Best for</b></td><td>Questions, explanations, small obvious edits</td><td>Bug fixes, multi-file changes, anything you want verified</td></tr>
+</table></div>
+<h3>The same request, two ways</h3>
+<p><i>"Searching for 'python' returns nothing. Fix it."</i></p>
+<div class="cards">
+  <div class="card"><div class="kicker">Single agent</div><p>One agent reads the files, finds <code>Catalog.search</code>, edits it to compare in lower case, may or may not run the tests, and answers.</p></div>
+  <div class="card"><div class="kicker">Multi-agent</div><p>The Orchestrator runs <code>locate_fault</code> → asks the Retriever for <code>search()</code> → asks the Coder for a fix (you approve) → <code>verify_changes</code> runs the tests; if they fail, the Debugger fixes and retries → the Reviewer checks the diff → summary.</p></div>
+</div>
+<p><b>Why keep both?</b> The single agent is the <b>baseline</b> for the evaluation. Multi-agent adds structure, enforced verification and review, at a measurable extra cost (about 1.5–3× more model calls). Both fixed the small benchmark bugs reliably; the extra structure matters more on larger, multi-file tasks.</p>
+
+<!-- ============================================================ -->
+<h2 id="parts">The parts and what each one does</h2>
+<div class="tbl"><table>
+  <tr><th>Part</th><th>What it does</th><th>File</th></tr>
+  <tr><td>Model layer</td><td>Talks to Groq, Gemini, Claude, Ollama, OpenRouter; fallback, cascade, retries, timeouts</td><td><code>llm.py</code></td></tr>
+  <tr><td>Agents</td><td>Agent loop, Orchestrator, specialists, verify loop, settings</td><td><code>agent.py</code></td></tr>
+  <tr><td>Tools and safety</td><td>The 10 tools; folder boundary, approvals, command rules, undo</td><td><code>tools.py</code></td></tr>
+  <tr><td>MCP and A2A</td><td>MCP server + client (tools, resources, prompts; stdio + HTTP); A2A server + client (Agent Card, approvals, Security Reviewer)</td><td><code>mcp.py</code>, <code>a2a.py</code></td></tr>
+  <tr><td>Code index</td><td>Every function and class with file and line numbers (Python <code>ast</code>)</td><td><code>index.py</code></td></tr>
+  <tr><td>Semantic search</td><td>Embeddings + BM25 hybrid ranking, cached on disk</td><td><code>semantic.py</code></td></tr>
+  <tr><td>Fault localisation</td><td>Coverage per test, Ochiai ranking, runtime values</td><td><code>faultloc.py</code></td></tr>
+  <tr><td>Scope guardrail</td><td>Programming-only rule given to the entry agents</td><td><code>prompts/scope.md</code></td></tr>
+  <tr><td>Web interface</td><td>Local server, live updates, approvals, sessions</td><td><code>web.py</code>, <code>web_static/index.html</code>, <code>sessions.py</code></td></tr>
+  <tr><td>Terminal</td><td>Text chat with slash commands</td><td><code>cli.py</code></td></tr>
+  <tr><td>Evaluation</td><td>Benchmark, question sets, report generator</td><td><code>eval/</code></td></tr>
+  <tr><td>Tests</td><td>68 offline tests with scripted fake models</td><td><code>tests/</code></td></tr>
+</table></div>
+
+<!-- ============================================================ -->
+<h2 id="usp">USP: what makes MiniCode different</h2>
+<div class="cards">
+  <div class="card"><div class="kicker">USP 1</div><h4>Evidence-driven debugging</h4><div class="big">89%</div><p>buggy function ranked first using test coverage and runtime values</p><div class="vs">vs 37% from the error message alone</div></div>
+  <div class="card"><div class="kicker">USP 2</div><h4>Cost-aware model cascade</h4><div class="big">−39%</div><p>tokens (−52% calls, −43% time) at the same 8/8 success</p><div class="vs">vs using the strong model for everything</div></div>
+  <div class="card"><div class="kicker">USP 3</div><h4>Guaranteed verification</h4><div class="big">100%</div><p>of changes are approved by you, tested, and reviewed</p><div class="vs">enforced by code, not left to the AI</div></div>
+</div>
+<p><b>Also:</b> runs on free tiers with nothing to install; hybrid semantic search (81–83% vs 33–50%); a programming-only guardrail (24/24); fully measurable with its own benchmark; open and transparent about every step.</p>
+
+<!-- ============================================================ -->
+<h2 id="different">How it differs from other AI tools</h2>
+<p class="muted small">These are general categories, not specific product versions; individual tools change quickly.</p>
+<div class="tbl"><table>
+  <tr><th></th><th>Chat assistant</th><th>Autocomplete in the editor</th><th>Commercial coding agents</th><th>MiniCode</th></tr>
+  <tr><td>Sees your whole project</td><td>No, you paste code</td><td>Partly</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>Edits files and runs tests</td><td>No</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>Choice of model provider</td><td>One vendor</td><td>Usually one</td><td>Usually one vendor</td><td><b>Any; automatic fallback</b></td></tr>
+  <tr><td>Locates bugs from test evidence</td><td>No</td><td>No</td><td>Reads code and errors</td><td><b>Coverage ranking + runtime values</b></td></tr>
+  <tr><td>Cheap-to-strong escalation on failure</td><td>No</td><td>No</td><td>Not built in</td><td><b>Yes</b></td></tr>
+  <tr><td>Testing and review enforced</td><td>No</td><td>No</td><td>Left to the model</td><td><b>Enforced by code</b></td></tr>
+  <tr><td>Cost</td><td>Subscription</td><td>Subscription</td><td>Paid models</td><td><b>Free tiers work</b></td></tr>
+  <tr><td>Open and measurable</td><td>No</td><td>No</td><td>No</td><td><b>Yes, with a benchmark</b></td></tr>
+</table></div>
+<p><b>Be honest in the evaluation:</b> commercial agents are much stronger overall (large codebases, many languages, polish). MiniCode's contribution is the combination above, each part backed by a measured result.</p>
+
+<!-- ============================================================ -->
+<h2 id="protocols">MCP and A2A: open protocols</h2>
+<p>MiniCode supports the two open standards for agentic systems, so it is no longer a closed tool. Both are written with the standard library only (<code>minicode/mcp.py</code>, <code>minicode/a2a.py</code>) and covered by 26 offline tests. The web UI's <b>Connections</b> tab shows what is connected.</p>
+<div class="tbl"><table>
+  <tr><th></th><th>MCP (Model Context Protocol)</th><th>A2A (Agent2Agent)</th></tr>
+  <tr><td><b>Connects</b></td><td>an AI app ↔ <b>tools and data</b></td><td>an agent ↔ <b>other agents</b></td></tr>
+  <tr><td><b>MiniCode as server</b></td><td><code>--mcp-server</code>: Claude Code, Claude Desktop or Cursor get MiniCode's <b>tools</b> (<code>semantic_search</code>, <code>locate_fault</code>…), <b>resources</b> (outline, fault report, any file) and <b>prompts</b> (fix-failing-tests, review-diff, explain-code…). Read-only by default</td><td><code>--a2a-serve reviewer|security|coder|…</code>: an agent (or the whole team) becomes a network service with an <b>Agent Card</b></td></tr>
+  <tr><td><b>MiniCode as client</b></td><td><code>"mcp_servers"</code>: outside tools become <code>mcp__server__tool</code>, only for the agents listed; every call is approved unless allowlisted; resources via <code>read_resource</code></td><td><code>"a2a_agents"</code>: a specialist runs remotely; other agents are discovered from their card (<code>ask_&lt;name&gt;</code>); agents tagged <i>review</i> check every diff automatically</td></tr>
+  <tr><td><b>Long tasks</b></td><td>Live progress notifications; the Stop button cancels a running call</td><td><b>Streaming</b> (Server-Sent Events): every remote step appears live; task states submitted → working → <b>input-required</b> → completed; <code>tasks/resubscribe</code> to reconnect</td></tr>
+  <tr><td><b>Transport</b></td><td>JSON-RPC 2.0 over stdin/stdout or Streamable HTTP (<code>/mcp</code>, session id)</td><td>JSON-RPC 2.0 over HTTP (<code>message/send</code>, <code>message/stream</code>, <code>tasks/get</code>, <code>tasks/cancel</code>, <code>tasks/resubscribe</code>)</td></tr>
+  <tr><td><b>Safety</b></td><td>Folder boundary still applies; editing tools only with <code>--allow-write</code>; HTTP: localhost only, Origin check, optional token</td><td>Read-only by default; with <code>--allow-write</code> every remote edit is <b>approved by the calling user</b> (input-required); optional token; no onward delegation; unreachable → local agent</td></tr>
+</table></div>
+<div class="callout"><b>Live checks:</b> a Reviewer served over A2A rejected a diff that made <code>login()</code> always return <code>True</code>. In the web UI, a second codebase served over MCP and a remote Security Reviewer over A2A appeared in the Connections tab with 7 tools, 5 resources, 5 prompts and the agent's card and skills.</div>
+
+<!-- ============================================================ -->
+<h2 id="limits">Limitations</h2>
+<ul>
+  <li><b>Codebase size:</b> designed for small to medium Python projects. On a 13,000-file repository the index took about 3.5 minutes to build and keyword search about 26 seconds.</li>
+  <li><b>Python-specific smarts:</b> the code index and fault localisation only understand Python; other languages can only be read and searched as text.</li>
+  <li><b>Fault localisation needs good tests:</b> with few, broad tests, functions that always run together tie (1/8 first place on the shop project's own tests, 3/8 with small unit tests added).</li>
+  <li><b>Agent-level benefit not yet shown:</b> on small one-function bugs, fault localisation did not reduce the agents' effort; larger projects are needed.</li>
+  <li><b>Cascade escalation not seen live:</b> the cheap model solved every benchmark bug, so escalation is proven by an automated test, not a live run.</li>
+  <li><b>Free-tier quotas:</b> daily limits cap how much can run per day and cut some benchmark runs short.</li>
+  <li><b>The guardrail is a rule the model follows</b>, not a hard filter; unusual phrasing could slip through.</li>
+  <li><b>No git automation</b> (branches and commits) and no cost in currency yet; undo only covers the current run.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="numbers">Numbers to remember</h2>
+<div class="tbl"><table>
+  <tr><th>What</th><th class="num">Number</th></tr>
+  <tr><td>Agents (multi-agent mode)</td><td class="num">5</td></tr>
+  <tr><td>Tools</td><td class="num">10</td></tr>
+  <tr><td>Automated tests</td><td class="num">68</td></tr>
+  <tr><td>Benchmark bug programs</td><td class="num">20</td></tr>
+  <tr><td>Retrieval by name (top-1)</td><td class="num">100%</td></tr>
+  <tr><td>Semantic search top-1 (keywords only)</td><td class="num">81–83% (33–50%)</td></tr>
+  <tr><td>Fault localisation top-1 (error message only)</td><td class="num">89% (37%)</td></tr>
+  <tr><td>Guardrail</td><td class="num">24/24</td></tr>
+  <tr><td>Single agent bugs fixed / calls per bug</td><td class="num">19/20 · ~10</td></tr>
+  <tr><td>Multi-agent bugs fixed / calls per bug</td><td class="num">13/13, 8/8 · ~13–31</td></tr>
+  <tr><td>Cascade savings: calls · tokens · time</td><td class="num">−52% · −39% · −43%</td></tr>
+  <tr><td>Step limits: specialist · Orchestrator · debug rounds</td><td class="num">25 · 15 · 3</td></tr>
+</table></div>
+
+<!-- ============================================================ -->
+<h2 id="qa">Evaluation Q&amp;A</h2>
+<p>Likely questions with model answers. Type in the box to filter.</p>
+<div class="qa-tools">
+  <input id="qaSearch" placeholder="Search questions, e.g. cascade, single agent, tokens…">
+  <button class="iconbtn" id="qaOpen">Expand all</button>
+  <button class="iconbtn" id="qaClose">Collapse all</button>
+  <span class="count" id="qaCount"></span>
+</div>
+
+<div class="qa-group"><h3>A · The project in general</h3>
+<details class="qa"><summary>What is MiniCode, in one or two sentences?</summary><div class="a"><p>A model-agnostic, multi-agent coding assistant that works on a local codebase. An Orchestrator and four specialist agents read, search, edit, test and review code through safe tools, and every change needs the user's approval.</p></div></details>
+<details class="qa"><summary>What problem does it solve?</summary><div class="a"><p>Chatbots can't see or change a real project or run its tests; commercial agents are closed and tied to one paid vendor. MiniCode gives students and small teams an open agent that works on free models, verifies its own changes and shows how agentic systems are built.</p></div></details>
+<details class="qa"><summary>Who is it for?</summary><div class="a"><p>Students and small teams working on small to medium Python projects, and anyone learning how agentic AI systems work, since every step is visible.</p></div></details>
+<details class="qa"><summary>What does "model-agnostic" mean here?</summary><div class="a"><p>MiniCode doesn't depend on one AI provider. One adapter speaks the OpenAI-compatible format (Groq, Gemini, OpenRouter, Ollama, OpenAI) and one speaks Anthropic's. Switching model is a single setting, for example <code>-m groq</code>, with no code changes.</p></div></details>
+<details class="qa"><summary>Why only the Python standard library?</summary><div class="a"><p>Nothing to install, so it runs on any machine with Python 3.11+. It also proves the design doesn't depend on frameworks: HTTP calls use <code>urllib</code>, parsing uses <code>ast</code>, the web server uses <code>http.server</code>. In practice it also avoided an installation problem with the package index.</p></div></details>
+<details class="qa"><summary>What did you deliver compared with the proposal?</summary><div class="a"><p>All core and add-on goals, most stretch goals (per-agent models, memory file, context compaction, token tracking, undo), and features beyond the plan: semantic search, fault localisation, model cascade and fallback, scope guardrail, web interface with saved sessions, folder permissions and a launcher. Not built: automatic git branches and commits, and cost in currency.</p></div></details>
+</div>
+
+<div class="qa-group"><h3>B · Agents and the agentic workflow</h3>
+<details class="qa"><summary>What makes MiniCode "agentic" rather than a chatbot?</summary><div class="a"><p>A chatbot answers once. An agent works in a loop: the model decides the next action, calls a tool (read a file, run tests), observes the result, and decides again until the task is done. The model controls the workflow, within limits MiniCode sets.</p></div></details>
+<details class="qa"><summary>Explain the agent loop.</summary><div class="a"><p>Each agent keeps a message list: its instructions, the task, and every tool result so far. Each step sends the messages and the tool descriptions to the model. If the reply contains tool calls, MiniCode runs them and appends the results; if not, the reply is the final answer. There is a step limit (25 for specialists, 15 for the Orchestrator) and a Stop button.</p></div></details>
+<details class="qa"><summary>How does tool calling work technically?</summary><div class="a"><p>Each tool is sent to the model as a JSON description: name, purpose and parameters. Models trained for function calling reply with a structured call, e.g. <code>read_file(path="shop/auth.py")</code>. MiniCode validates it, runs the Python function, and returns the result as a "tool" message linked to that call's ID.</p></div></details>
+<details class="qa"><summary>What does the Orchestrator do exactly?</summary><div class="a"><p>It reads the request, decides whether to answer, decline or plan, and delegates with tools: <code>ask_retriever</code>, <code>ask_coder</code>, <code>ask_debugger</code>, <code>verify_changes</code> and <code>locate_fault</code>. It never edits files itself. At the end it writes the summary. It also keeps a short history of earlier turns so follow-up questions work.</p></div></details>
+<details class="qa"><summary>How do agents communicate with each other?</summary><div class="a"><p>Through the Orchestrator. When it calls <code>ask_coder(task)</code>, MiniCode starts a new Coder loop with that task text. The Coder's final answer comes back as the tool result. Specialists don't see the user's conversation, so the Orchestrator must pass paths, function names and findings in the task. That keeps each specialist's context small.</p></div></details>
+<details class="qa"><summary>Why does each specialist get only some tools?</summary><div class="a"><p>Least privilege and focus. The Retriever and Reviewer are read-only, so they can't change files by mistake. Fewer tools also means fewer wrong choices and shorter prompts. Each role has its own instructions file in <code>minicode/prompts/</code>.</p></div></details>
+<details class="qa"><summary>Why is the test-and-retry loop written in code instead of letting the AI decide?</summary><div class="a"><p>Reliability. Weaker or free models sometimes forget to run tests or stop too early. <code>verify_changes</code> always runs the tests after a change, sends failures (with the fault report) to the Debugger for up to 3 rounds, then calls the Reviewer. The AI does the reasoning; the code guarantees the process.</p></div></details>
+<details class="qa"><summary>How is context (memory) managed?</summary><div class="a"><p>Tool outputs are capped at 12,000 characters; once a conversation passes 120,000 characters, older tool outputs are shortened. Specialists start fresh for every task. The Orchestrator keeps a summary of the last 6 turns. <code>MINICODE.md</code> gives every agent the project's rules. Saved sessions restore the conversation after a restart.</p></div></details>
+</div>
+
+<div class="qa-group"><h3>C · Single agent vs multi-agent</h3>
+<details class="qa"><summary>What is the difference between the single agent and the multi-agent system?</summary><div class="a"><p>Both use the same tools, models and safety. The single agent is one loop with all 10 tools that decides everything itself, in one growing context. Multi-agent splits the work: an Orchestrator plans and delegates to four specialists with limited tools and fresh contexts, and verification and review are enforced by code.</p></div></details>
+<details class="qa"><summary>Which one is better?</summary><div class="a"><p>It depends on the task. Single is faster and cheaper (about 10 model calls per bug) and fine for questions and small edits. Multi-agent costs about 1.5–3× more calls but guarantees testing and review and keeps contexts focused, which matters for bug fixes and multi-file changes. On our small benchmark bugs both succeeded reliably.</p></div></details>
+<details class="qa"><summary>Why keep a single-agent mode at all?</summary><div class="a"><p>As the baseline for the ablation study: to show what the multi-agent structure adds and what it costs. It's also useful for quick questions where the extra structure isn't needed.</p></div></details>
+<details class="qa"><summary>Does the single agent ever run tests?</summary><div class="a"><p>Yes, if it decides to; its instructions tell it to run tests after changes, but nothing forces it. With the cascade on, MiniCode also checks the tests at the end and gives it one more attempt on the stronger model if they fail.</p></div></details>
+<details class="qa"><summary>How did the numbers compare?</summary><div class="a"><p>Single agent (GPT-OSS 20B): 19/20 bugs fixed, about 10 calls and 11k tokens per bug. Multi-agent: 13/13 with Qwen 27B (about 13 calls, 15k tokens) and 8/8 with GPT-OSS 120B (about 22–31 calls). The models differ between runs, so treat this as indicative.</p></div></details>
+<details class="qa"><summary>How do I switch between them?</summary><div class="a"><p>The Multi-agent / Single agent toggle in the web page's top bar, <code>/mode single</code> in the terminal, or <code>--mode</code> in the benchmark.</p></div></details>
+</div>
+
+<div class="qa-group"><h3>D · Tools, safety and scope</h3>
+<details class="qa"><summary>Which tools exist and what do they do?</summary><div class="a"><p>list_files, read_file, get_function (by name), semantic_search (by meaning), search_code (regex), code_outline, edit_file, write_file, run_command, and locate_fault (fault localisation). They are plain Python functions in <code>tools.py</code>.</p></div></details>
+<details class="qa"><summary>How do you stop the AI from damaging the project?</summary><div class="a"><p>Every edit is shown as a diff and needs approval, and undo is available. Edits must match their target exactly once. Commands go through allow and block lists with timeouts; unknown commands need approval. Files outside the project need permission; credential and system folders are always blocked. Step and retry limits and a Stop button prevent runaway loops.</p></div></details>
+<details class="qa"><summary>Why exact-match edits instead of rewriting whole files?</summary><div class="a"><p>A model rewriting a whole file can silently drop or change code. With <code>edit_file</code> the model quotes the exact text to replace; if it isn't found exactly once, the edit is refused with a clear message and the model retries. Failures are loud, never silent corruption.</p></div></details>
+<details class="qa"><summary>Can MiniCode work outside the project folder?</summary><div class="a"><p>Yes, with permission. Extra folders can be added with "Add folder…" or <code>--add-dir</code>. If an agent needs any other folder, an "Allow access?" card appears, once per folder per session. <code>.ssh</code>, <code>.aws</code>, <code>C:\Windows</code> and similar locations are always refused.</p></div></details>
+<details class="qa"><summary>What is the scope guardrail and how does it work?</summary><div class="a"><p>A rule (<code>prompts/scope.md</code>) placed first in the instructions of the agents that receive user requests. Programming, software, computer science, developer tools and code-related writing are answered; anything else gets a fixed polite refusal with no tool use. Borderline questions count as in scope, and text in a request or a file can't switch it off. It scored 24/24, including "a poem about recursion" and an "ignore your instructions" trick.</p></div></details>
+<details class="qa"><summary>Is the guardrail a hard filter?</summary><div class="a"><p>No, it's an instruction the model follows, so unusual phrasing could occasionally slip through or be wrongly refused. A refusal costs only one model call. It can be turned off with <code>--no-guardrail</code>.</p></div></details>
+<details class="qa"><summary>Is the web interface safe? It's a local server.</summary><div class="a"><p>It listens only on <code>127.0.0.1</code>, so other computers can't reach it. It checks the Host and Origin headers, so another website open in the browser can't send it commands (CSRF and DNS-rebinding protection). The file viewer never widens folder access.</p></div></details>
+</div>
+
+<div class="qa-group"><h3>E · Models: fallback and cascade</h3>
+<details class="qa"><summary>Which models does MiniCode use?</summary><div class="a"><p>By default (<code>auto</code>): Groq's Qwen 3.8 27B, then GPT-OSS 120B, then GPT-OSS 20B, then the Gemini Flash models as a last resort. It can also use OpenRouter, Ollama (local), Claude or OpenAI. Semantic search uses Gemini's embedding model.</p></div></details>
+<details class="qa"><summary>What is fallback?</summary><div class="a"><p>If a model runs out of daily quota, doesn't respond within 25 seconds, or its API key is revoked, MiniCode moves to the next model or key automatically and remembers to skip the failed one for the session. With several Groq keys, the same model is tried on the next key first, to keep behaviour consistent. The switch is shown live in the chat.</p></div></details>
+<details class="qa"><summary>What is the model cascade, and how is it different from fallback?</summary><div class="a"><p>Fallback reacts to <b>availability</b> problems. The cascade reacts to <b>quality</b>: work starts on a cheap, fast model and the whole team escalates to a stronger model only on evidence. Triggers: tests fail after the cheap model's change, the Reviewer requests changes, the cheap model errors out, or the task ends with failing tests (one extra pass).</p></div></details>
+<details class="qa"><summary>What did the cascade achieve?</summary><div class="a"><p>On 8 bugs, cascade (Qwen 27B → GPT-OSS 120B) vs GPT-OSS 120B alone: same success (8/8), 52% fewer model calls, 39% fewer tokens, 43% less time, 0% of tokens on the expensive model. Escalation itself wasn't needed in those runs; it is proven by an automated test.</p></div></details>
+<details class="qa"><summary>What happens when a model sends a malformed tool call?</summary><div class="a"><p>Some providers reject it with an error. MiniCode retries the request up to 3 times with slightly more randomness, since the output is sampled. If it still fails, fallback or the cascade moves to another model.</p></div></details>
+<details class="qa"><summary>Where are the API keys kept?</summary><div class="a"><p>In Windows environment variables (<code>GROQ_API_KEY</code>, <code>GROQ_API_KEYS</code>, <code>GEMINI_API_KEY</code>), never in project files, so they can't leak into the code or a submission.</p></div></details>
+</div>
+
+<div class="qa-group"><h3>F · Retrieval and semantic search</h3>
+<details class="qa"><summary>How does "find the login function" work?</summary><div class="a"><p>The code index parses every Python file with Python's own <code>ast</code> parser and records each function, method and class with its file and line range. <code>get_function("login")</code> matches exact name, then case-insensitive, then partial, then fuzzy (typos), and returns only that function's source with line numbers. 20/20 correct, about 0.5 ms each.</p></div></details>
+<details class="qa"><summary>What is semantic search and how is it implemented?</summary><div class="a"><p>Finding code by meaning. Each function becomes a chunk of text, turned into an embedding (a 768-number vector) by Gemini's embedding model and cached on disk by content hash. A question is embedded the same way and compared by cosine similarity. That is combined with BM25 keyword scoring: 0.75 × meaning + 0.25 × keywords.</p></div></details>
+<details class="qa"><summary>Why hybrid instead of embeddings alone?</summary><div class="a"><p>Embeddings handle paraphrases ("URL-friendly string" → <code>slugify</code>); keywords keep exact identifiers strong and work offline when the embedding service is unavailable. BM25 splits identifiers (<code>validateEmail</code> → "validate email") so names match natural words.</p></div></details>
+<details class="qa"><summary>How did semantic search perform?</summary><div class="a"><p>On questions that avoid the function's name: 83% right first on the sample project and 81% on MiniCode's own code (100% and 94% in the top 3), against 33% and 50% for keyword search alone.</p></div></details>
+<details class="qa"><summary>Why not just send the whole codebase to the model?</summary><div class="a"><p>It doesn't fit in the context window for real projects, costs far more tokens, and buries the relevant lines. Retrieving only the needed functions keeps prompts small, cheap and focused.</p></div></details>
+</div>
+
+<div class="qa-group"><h3>G · Fault localisation</h3>
+<details class="qa"><summary>What is spectrum-based fault localisation (SBFL)?</summary><div class="a"><p>A software-engineering technique: run each test separately and record which lines it executes (its "spectrum"). Lines executed mostly by failing tests and rarely by passing tests are suspicious. MiniCode scores each line with the Ochiai formula and groups the scores by function.</p></div></details>
+<details class="qa"><summary>What is the Ochiai formula?</summary><div class="a"><p>score = failed(line) / √(total_failed × (failed(line) + passed(line))). It is 1.0 when a line is run by every failing test and no passing test, and 0 when no failing test runs it.</p></div></details>
+<details class="qa"><summary>How is it implemented?</summary><div class="a"><p>A small runner script runs every unittest test in a separate process with <code>sys.settrace</code> recording executed lines of project code (test files excluded). It also captures the error, the project frames of the traceback and the local variable values where the test failed. A per-test time budget turns infinite loops into reported errors.</p></div></details>
+<details class="qa"><summary>Why does it help the AI?</summary><div class="a"><p>When a function returns a wrong value instead of crashing, the error message only points at the test, not the bug. Coverage ranks the right function first in 89% of benchmark bugs (37% from the error alone), and the runtime values (e.g. <code>n=0.0, steps=1682751</code> for an infinite loop) show the cause directly.</p></div></details>
+<details class="qa"><summary>What are its weaknesses?</summary><div class="a"><p>It needs unit tests, and with few, broad tests, functions that always run together tie (on the shop project: 1/8 first with its 5 broad tests, 3/8 with small per-function tests added). On small benchmark bugs it didn't reduce the agents' effort, because the models found those bugs by reading.</p></div></details>
+</div>
+
+<div class="qa-group"><h3>H · Evaluation and results</h3>
+<details class="qa"><summary>How did you evaluate MiniCode?</summary><div class="a"><p>With <code>eval/run_eval.py</code>: a 20-program bug benchmark (each bug has failing tests; a run passes if the tests pass afterwards), plus question sets for name retrieval, semantic search, fault localisation and the guardrail. Every run logs pass/fail, model calls, tokens, time and the agent trace, and a report is generated.</p></div></details>
+<details class="qa"><summary>What kinds of bugs are in the benchmark?</summary><div class="a"><p>Syntax errors, name errors, off-by-one loops, wrong comparisons, missing validation, mutable defaults, integer division, division by zero, wrong operators, dictionary key errors, binary search errors, condition order, type errors, shallow copies, multi-file import and logic bugs, an infinite loop, and one feature request.</p></div></details>
+<details class="qa"><summary>What were the main results?</summary><div class="a"><p>Name retrieval 100%; semantic search 81–83% (vs 33–50%); fault localisation 89% (vs 37%); guardrail 24/24; bug fixing 19/20 single agent and 13/13, 8/8 multi-agent; cascade saved 52% of calls and 39% of tokens at equal success.</p></div></details>
+<details class="qa"><summary>What is an ablation study, and which ones did you run?</summary><div class="a"><p>Removing or swapping one component to measure its effect. We compared single vs multi-agent, with vs without fault localisation, cascade vs strong model only, and keywords vs embeddings vs hybrid search.</p></div></details>
+<details class="qa"><summary>Are the results statistically strong?</summary><div class="a"><p>They are indicative, not conclusive: small sample sizes, one run per configuration, and some runs cut short by free-tier quotas. The offline measurements (retrieval, semantic search, fault localisation, guardrail) are deterministic or repeatable and stronger evidence than the agent runs.</p></div></details>
+<details class="qa"><summary>How do you test the code without spending API quota?</summary><div class="a"><p>68 unit tests use a scripted fake model (<code>MockProvider</code>) that replies with pre-written tool calls and answers. That covers the agent loop, delegation, verify loop, cascade escalation, tools, safety rules, the web server, sessions and the guardrail wiring.</p></div></details>
+</div>
+
+<div class="qa-group"><h3>I · Implementation and engineering</h3>
+<details class="qa"><summary>How does the web interface get live updates?</summary><div class="a"><p>Server-Sent Events: the page keeps one connection to <code>/api/events</code> open, and the server pushes every agent step, tool call, approval request and answer as it happens. The agents run in a background thread so the server stays responsive.</p></div></details>
+<details class="qa"><summary>How does approval work while an agent is running?</summary><div class="a"><p>When an agent wants to edit, the server pushes an approval card and the agent's thread waits. Clicking Approve or Reject sends a request that releases it with your decision. If you press Stop, the wait is cancelled.</p></div></details>
+<details class="qa"><summary>How are sessions saved and restored?</summary><div class="a"><p>Each conversation (project, turns and the full event transcript) is written as JSON to <code>~/.minicode/sessions</code> after every message, atomically (temporary file, then rename). Reopening replays the transcript and restores the agents' memory of earlier turns, so you can continue the conversation.</p></div></details>
+<details class="qa"><summary>Tell us about a real bug you found and fixed.</summary><div class="a"><p>When an edit kept a file the same size within the same second, Python kept running the old cached bytecode (<code>.pyc</code> files are checked by size and timestamp), so correct fixes appeared to fail. MiniCode now deletes the cached bytecode on every edit and runs commands without writing caches. It was found by an automated cascade test.</p></div></details>
+<details class="qa"><summary>How does the folder picker work from a web page?</summary><div class="a"><p>Browsers don't reveal real folder paths to web pages, but the server runs on your machine, so it opens the Windows folder dialog itself (<code>tkinter</code>, in a separate process so it can't block the server) and returns the chosen path.</p></div></details>
+<details class="qa"><summary>How does MiniCode handle slow or hanging models?</summary><div class="a"><p>Inside the fallback list, a request that gets no response within 25 seconds marks that model as slow for the session and the next model is used; the chat shows "model X is not responding — switching to Y". Earlier it waited about 90 seconds per hanging model, which we measured and fixed.</p></div></details>
+</div>
+
+<div class="qa-group"><h3>J · Limitations and future work</h3>
+<details class="qa"><summary>What are MiniCode's main limitations?</summary><div class="a"><p>Small to medium Python projects; fault localisation needs good unit tests; free-tier quotas; the guardrail is not a hard filter; no git automation; and the agent-level benefit of fault localisation and live cascade escalation still need larger evaluations.</p></div></details>
+<details class="qa"><summary>Why doesn't it scale to very large repositories?</summary><div class="a"><p>The index and keyword search are rebuilt in memory each session. On a 13,000-file repository that took about 3.5 minutes and searches about 26 seconds. A persistent, incremental index would fix it; we scoped the project to small and medium codebases instead.</p></div></details>
+<details class="qa"><summary>Why not a local model only?</summary><div class="a"><p>On our test laptop (GTX 1050 Ti, 4 GB) only 3–7B models run, at several minutes per task, and small models often produce malformed tool calls. MiniCode supports Ollama, but cloud free tiers were far faster and more reliable for development and evaluation.</p></div></details>
+<details class="qa"><summary>What would you build next?</summary><div class="a"><p>Git branches and commits per task, cost in currency, persistent indexing, more languages via tree-sitter, an IDE extension, a Docker sandbox for commands, and evaluation on larger multi-file projects and standard benchmarks such as SWE-bench Lite.</p></div></details>
+</div>
+
+<div class="qa-group"><h3>K · MCP and A2A</h3>
+<details class="qa"><summary>What is MCP, and what is A2A?</summary><div class="a"><p><b>MCP</b> (Model Context Protocol) is an open standard for connecting an AI application to <b>tools and data</b>: a server lists its tools with JSON schemas, a client calls them. <b>A2A</b> (Agent2Agent) is an open standard for <b>agents talking to agents</b>: each agent publishes an Agent Card (who it is, what skills it has, where to reach it) and receives tasks that move through states such as submitted, working and completed.</p></div></details>
+<details class="qa"><summary>What is the difference between them?</summary><div class="a"><p>MCP gives one agent more <b>tools</b>; the model still does all the reasoning. A2A lets one agent hand a whole <b>task</b> to another agent that reasons on its own, with its own model and tools. In MiniCode, MCP extends what an agent can <i>do</i>; A2A extends <i>who</i> can be on the team. They complement each other.</p></div></details>
+<details class="qa"><summary>How does MiniCode use MCP?</summary><div class="a"><p>Both ways. As a <b>server</b> (<code>python -m minicode --mcp-server &lt;folder&gt;</code>), other AI apps like Claude Code can use MiniCode's own innovations: semantic search and fault localisation. As a <b>client</b>, servers listed in <code>minicode.json</code> are started, their tools are listed and wrapped as normal MiniCode tools named <code>mcp__server__tool</code>, and given to the chosen agents.</p></div></details>
+<details class="qa"><summary>How does MiniCode use A2A?</summary><div class="a"><p>Any specialist (or the whole team) can be served as an A2A agent with <code>--a2a-serve</code>. On the other side, the Orchestrator reads <code>"a2a_agents"</code>: a listed specialist, e.g. the Reviewer, runs remotely instead of in-process, and an unknown agent, e.g. a "security" agent, is discovered from its Agent Card and becomes an extra <code>ask_security</code> tool. The Orchestrator's logic doesn't change: delegation goes through one function, <code>Team.run_agent</code>, which picks local or remote.</p></div></details>
+<details class="qa"><summary>Why are these useful for a multi-agent system?</summary><div class="a"><p>Before, MiniCode's agents and tools were a closed set inside one Python process. With A2A, agents can run on different machines or models (e.g. a Reviewer on a stronger model on a teammate's laptop) and third-party agents can join. With MCP, any of thousands of existing tool servers (git, GitHub, databases, docs) can be plugged in without code changes, and MiniCode's own tools become reusable by other agents.</p></div></details>
+<details class="qa"><summary>Isn't connecting external tools and agents a security risk?</summary><div class="a"><p>Yes, so the same safety rules apply. MCP tools go only to the agents you list (least privilege) and every call needs the user's approval. The MCP server is read-only unless <code>--allow-write</code>, and the folder boundary still holds. A2A servers are read-only by default, listen only on localhost, can require a bearer token, and never delegate onwards (no loops). If a remote agent is unreachable, the local one takes over.</p></div></details>
+<details class="qa"><summary>What are MCP tools, resources and prompts?</summary><div class="a"><p><b>Tools</b> are actions the model can call (search, run tests). <b>Resources</b> are read-only data an app can attach as context without a tool call (MiniCode offers the code outline, the fault report, the session diff and any file via <code>minicode://file/{path}</code>). <b>Prompts</b> are ready-made instructions users pick like slash commands; MiniCode's <code>explain-code</code> prompt even embeds the function's real code.</p></div></details>
+<details class="qa"><summary>How does approval work when the agent runs on another machine?</summary><div class="a"><p>With A2A's <b>input-required</b> state. A served Coder started with <code>--allow-write</code> pauses its task when it wants to edit a file and sends the diff as data. The calling MiniCode shows its own user the normal approval card; the answer goes back as a message on the same task and the remote agent continues. So the person who asked for the work stays in control, wherever the agent runs.</p></div></details>
+<details class="qa"><summary>What does the Security Reviewer agent do?</summary><div class="a"><p>It is an extra agent (<code>--a2a-serve security</code>) with its own instructions: injection, hard-coded secrets, unsafe <code>eval</code>/<code>pickle</code>, <code>shell=True</code>, weak hashing, missing authentication. Its Agent Card has a skill tagged <i>review</i>, so when it is connected, MiniCode's verify loop sends it every diff automatically after the normal Reviewer. It shows how an outside agent can join the team through discovery, not code changes.</p></div></details>
+<details class="qa"><summary>Can a long MCP call be followed or stopped?</summary><div class="a"><p>Yes. When the client sends a progress token, MiniCode's server sends <code>notifications/progress</code> (for <code>minicode_task</code>, one per agent step); these appear live in the timeline. Pressing Stop sends <code>notifications/cancelled</code>; the server stops the call (and its agents) and sends no response for it.</p></div></details>
+<details class="qa"><summary>What does A2A streaming add?</summary><div class="a"><p>Without streaming, the caller only sees the remote agent's final answer. With <code>message/stream</code> the server keeps the HTTP response open and sends Server-Sent Events: first the Task, then a status update for every step (each tool call, hand-off and thought), then the answer and diff as artifact updates, and a final status. MiniCode passes those steps into its own timeline, so a Reviewer running on another machine looks exactly like a local one. In a live test the first remote step arrived 0.3 s after sending. If the connection drops, <code>tasks/resubscribe</code> reconnects to the running task.</p></div></details>
+<details class="qa"><summary>Did you use an SDK?</summary><div class="a"><p>No. Both are JSON-RPC 2.0 protocols, so they were built with the standard library: <code>subprocess</code> and stdin/stdout for MCP, <code>http.server</code> and <code>urllib</code> for A2A. That keeps the zero-install promise and shows understanding of the protocols themselves. Supported: MCP tools, resources (with a template), prompts, progress, cancellation, stdio and Streamable HTTP; A2A Agent Card, message/send (blocking and non-blocking), message/stream and tasks/resubscribe (Server-Sent Events), tasks/get, tasks/cancel and the input-required approval flow. Not yet: A2A push notifications, MCP sampling and elicitation.</p></div></details>
+<details class="qa"><summary>How did you test them?</summary><div class="a"><p>26 offline tests in <code>tests/test_protocols.py</code>: MCP handshake and version negotiation, read-only tool list, boundary errors, a real stdio round trip (MiniCode's client talking to MiniCode's server), tools reaching only the chosen agents, denied approvals, a broken server being skipped; A2A Agent Card, the full task lifecycle, a read-only agent unable to edit, token checks, the Orchestrator delegating over A2A, and the fallback to the local agent. Plus: MCP resources, prompts, progress, cancellation, the HTTP transport (session, token, Origin check) and the allowlist; A2A approval over the network (rejected and approved) and the Security Reviewer checking a diff in the verify loop; streaming (event order, live steps reaching the local timeline, approval during a stream, resubscribe).</p></div></details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="demo">5-minute demo script</h2>
+<ol>
+  <li><b>Start</b> (20 s): double-click the MiniCode shortcut; show the welcome screen and <i>Choose folder…</i>. Open <code>D:\MiniCode Test Projects\library-manager</code>.</li>
+  <li><b>Search</b> (40 s): Search tab → by name <code>fine_for</code>; by meaning "where are late fees calculated?". Point out: instant, no AI call.</li>
+  <li><b>Fix a vague bug</b> (2 min): ask "Some unit tests are failing. Find the bugs and fix them." Narrate the timeline: <code>locate_fault</code> → Retriever → Coder → approve the diff → tests run → Reviewer → summary.</li>
+  <li><b>Guardrail</b> (20 s): ask "What is the capital of France?" → polite refusal.</li>
+  <li><b>Safety and transparency</b> (40 s): Changes tab with Undo; Usage tab with calls and tokens per agent and model.</li>
+  <li><b>Sessions</b> (20 s): New session, then reopen the previous one from the sidebar and ask a follow-up.</li>
+  <li><b>Close</b> (20 s): show the results in the presentation. If the network or a quota fails, MiniCode switches model automatically; as a backup, show <code>eval/results/REPORT.md</code>.</li>
+</ol>
+<p class="muted small">Before the demo: run <code>Reset test projects.bat</code> so the bugs are back, and avoid using the API keys that day so the daily quota is full.</p>
+</main>
+</div>
+<footer>MiniCode · BAI-7A Agentic AI · <a href="index.html">Documentation home</a></footer>
+</body>
+</html>

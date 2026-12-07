@@ -1,0 +1,6 @@
+{
+  "id": "02_name_error",
+  "category": "runtime",
+  "task": "greet() raises an error. Fix it.",
+  "test_command": "python -m unittest discover -q"
+}
